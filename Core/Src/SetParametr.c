@@ -24,6 +24,8 @@ static void display_mode_name(uint8_t mode)
         case game_mem_double: lcd_string("MEM2"); break;
         case game_color_pair: lcd_string("DVA "); break;
         case test:            lcd_string("TST "); break;
+        case game_pam:        lcd_string("PAM "); break;
+        case game_pam2:       lcd_string("PAM2"); break;
         default:              lcd_string("BEG "); break;
     }
 }
@@ -342,7 +344,7 @@ void SetMode(void)                              // Set mode GAME
 
         if (bt_plus())
         {
-            if (p_work.mode < 11)
+            if (p_work.mode < 13)
             {
                 p_work.mode++;
                 display_mode_name(p_work.mode);
@@ -353,10 +355,10 @@ void SetMode(void)                              // Set mode GAME
                 if (HAL_GetTick() - hold_time > 500) break;
                 HAL_Delay(10);
             }
-            /* Плавная автопрокрутка при удержании до жесткого упора на TST (11) */
+            /* Плавная автопрокрутка при удержании до жесткого упора на PAM2 (13) */
             while (bt_plus())
             {
-                if (p_work.mode < 11)
+                if (p_work.mode < 13)
                 {
                     p_work.mode++;
                     display_mode_name(p_work.mode);

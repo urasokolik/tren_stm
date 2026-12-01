@@ -252,6 +252,16 @@ while (1)
 		checkReleaseColorPair();
 	}
 
+	if(p_work.mode==game_pam)
+	{
+		checkReleasePam();
+	}
+
+	if(p_work.mode==game_pam2)
+	{
+		checkReleasePam2();
+	}
+
 	if(p_work.mode==test)
 	{
 		testButton();
@@ -291,6 +301,14 @@ while (1)
 		{
 			pollColorPairButtons();
 		}
+		else if (p_work.mode == game_pam)
+		{
+			pollPamButtons();
+		}
+		else if (p_work.mode == game_pam2)
+		{
+			pollPam2Buttons();
+		}
 	}
 
   if (start_play == 0)
@@ -318,6 +336,10 @@ while (1)
 				randomNumberInv4();
 	      else if(p_work.mode==game_color_pair)
 				randomNumberColorPair();
+	      else if(p_work.mode==game_pam)
+				randomNumberPam();
+	      else if(p_work.mode==game_pam2)
+				randomNumberPam2();
 
 	   	  counter_number=1;
 	      p_work.timer_game=0;
@@ -369,6 +391,15 @@ while (1)
 	      else if (p_work.mode == game_color_pair)
 	      {
 	          onLedColorPair(1);
+	      }
+	      else if (p_work.mode == game_pam)
+	      {
+	          setLedTarget(rand_pam[1], 1);
+	      }
+	      else if (p_work.mode == game_pam2)
+	      {
+	          setLedTarget(rand_pam2_one[1], 1);
+	          setLedTarget(rand_pam2_two[1], 1);
 	      }
 
 	      start_play=1;                                         // готовность к запуску

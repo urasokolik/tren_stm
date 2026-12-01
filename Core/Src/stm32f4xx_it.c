@@ -266,6 +266,16 @@ void TIM1_UP_TIM10_IRQHandler(void)
 		 color_pair();
 	 }
 
+    if(start_play==1 && flag_beg==0 && p_work.mode==game_pam ) // PAM
+	 {
+		 pam();
+	 }
+
+    if(start_play==1 && flag_beg==0 && p_work.mode==game_pam2 ) // PAM2
+	 {
+		 pam2();
+	 }
+
     if( p_work.mode==test && ledon==1)                                      // тест — вынесен в main loop
 	 {
 		 testButton();

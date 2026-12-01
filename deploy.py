@@ -1,6 +1,6 @@
 ﻿import shutil, os, zipfile
 
-build_dir = r"C:\Users\Nuar\Downloads\tren_stm (1)\tren_stm\Debug"
+build_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Debug")
 down_dir = r"C:\Users\Nuar\Downloads"
 
 hex_src = os.path.join(build_dir, "tren_stm.hex")

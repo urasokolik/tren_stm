@@ -2,7 +2,7 @@ import os
 import subprocess
 import sys
 
-project_dir = r"C:\Users\Nuar\Downloads\tren_stm (1)\tren_stm"
+project_dir = os.path.dirname(os.path.abspath(__file__))
 bin_dir = r"C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin"
 gcc = os.path.join(bin_dir, "arm-none-eabi-gcc.exe")
 objcopy = os.path.join(bin_dir, "arm-none-eabi-objcopy.exe")

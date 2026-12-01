@@ -43,6 +43,8 @@ extern uint8_t rand_beg4_lit1[51], rand_beg4_lit2[51];
 extern uint8_t rand_inv2_one[51], rand_inv2_two[51];
 extern uint8_t rand_inv3_dark[51];
 extern uint8_t rand_inv4_dark1[51], rand_inv4_dark2[51];
+extern uint8_t rand_pam[55];
+extern uint8_t rand_pam2_one[55], rand_pam2_two[55];
 
 /* BEG3: Загорается 1 мишень -> зажечь мишень такого же цвета */
 void randomNumberBeg3(void);
@@ -84,6 +86,18 @@ void randomNumberColorPair(void);
 void color_pair(void);
 void checkReleaseColorPair(void);
 void pollColorPairButtons(void);
+
+/* PAM: 1 мишень -> нажимать через одну назад (шаг N гасится мишенью шага N-2) */
+void randomNumberPam(void);
+void pam(void);
+void checkReleasePam(void);
+void pollPamButtons(void);
+
+/* PAM2: 2 мишени -> двумя руками нажимать через одну назад (шаг N гасится парой шага N-2) */
+void randomNumberPam2(void);
+void pam2(void);
+void checkReleasePam2(void);
+void pollPam2Buttons(void);
 
 void reset_all_mode_latches(void);
 

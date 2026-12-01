@@ -44,17 +44,24 @@ uint8_t color_pair_one[51];
 uint8_t color_pair_two[51];
 uint16_t color_pair_lit_mask[51];
 
+/* PAM / PAM2: последовательность (размер 55 для 2 стартовых + 50 игровых шагов) */
+uint8_t rand_pam[55];
+uint8_t rand_pam2_one[55];
+uint8_t rand_pam2_two[55];
+
 /* Флаги завершения удара в текущем цикле */
 static uint8_t beg4_hit_done = 0;
 static uint8_t inv2_hit_done = 0;
 static uint8_t inv4_hit_done = 0;
 static uint8_t color_hit_done = 0;
+static uint8_t pam2_hit_done = 0;
 
 /* Независимые триггеры фиксации касания для двух рук */
 static uint8_t beg4_latch1 = 0, beg4_latch2 = 0;
 static uint8_t inv2_latch1 = 0, inv2_latch2 = 0;
 static uint8_t inv4_latch1 = 0, inv4_latch2 = 0;
 static uint8_t dva_latch1 = 0,  dva_latch2 = 0;
+static uint8_t pam2_latch1 = 0, pam2_latch2 = 0;
 
 /* Защита от двойного начисления баллов в одном цикле */
 static uint8_t beg3_scored_cycle = 255;
@@ -63,10 +70,13 @@ static uint8_t inv2_scored_cycle = 255;
 static uint8_t inv3_scored_cycle = 255;
 static uint8_t inv4_scored_cycle = 255;
 static uint8_t dva_scored_cycle  = 255;
+static uint8_t pam_scored_cycle  = 255;
+static uint8_t pam2_scored_cycle = 255;
 
 /* Запоминаем пины для надёжной проверки отпускания */
 static uint8_t beg3_rel1 = 255, beg3_rel2 = 255;
 static uint8_t inv3_rel1 = 255, inv3_rel2 = 255;
+static uint8_t pam_rel = 255;
 
 void reset_all_mode_latches(void)
 {
@@ -95,6 +105,14 @@ void reset_all_mode_latches(void)
     dva_latch1 = 0;
     dva_latch2 = 0;
     color_hit_done = 0;
+
+    pam_scored_cycle = 255;
+    pam_rel = 255;
+
+    pam2_scored_cycle = 255;
+    pam2_latch1 = 0;
+    pam2_latch2 = 0;
+    pam2_hit_done = 0;
 }
 
 /*
@@ -1114,6 +1132,257 @@ void checkReleaseColorPair(void)
                 dva_latch2 = 0;
                 flag_beg = 0;
             }
+        }
+    }
+}
+
+/*
+ * ==============================================================================
+ * PAM: Шаги 1 и 2 — показ (не трогать). Шаг N >= 3 — гасится нажатием на мишень
+ *      из шага N-2 (через одну назад). Без повторов между шагом, прошлым
+ *      шагом и мишенью для нажатия.
+ * ==============================================================================
+ */
+void randomNumberPam(void)
+{
+    srand(time_random + (uint8_t)HAL_GetTick());
+    uint8_t total_steps = p_work.number_cycles + 2;
+
+    for (uint8_t i = 1; i <= total_steps; i++)
+    {
+        uint8_t t;
+        do {
+            if (time_random > 50) { time_random = 0; } else { time_random++; }
+            t = rand() % 10;
+        } while ((i == 1 && t == 0) ||
+                 (i >= 2 && t == rand_pam[i - 1]) ||
+                 (i >= 3 && t == rand_pam[i - 2]));
+        rand_pam[i] = t;
+    }
+}
+
+void pollPamButtons(void)
+{
+    if (start_play != 1 || flag_beg != 0 || p_work.mode != game_pam)
+        return;
+    if (counter_number < 3 || counter_number > p_work.number_cycles + 2)
+        return;
+
+    uint8_t target = rand_pam[counter_number - 2];
+
+    if (chekInputBotton(GPIOA, target) && pam_scored_cycle != counter_number)
+    {
+        pam_scored_cycle = counter_number;
+        if (p_work.bal < p_work.number_cycles)
+        {
+            p_work.bal++;
+        }
+        off_all();
+        pam_rel = target;
+        flag_beg = 10;
+        p_work.timer_game = p_work.period;
+        Zumer();
+    }
+}
+
+void pam(void)
+{
+    uint8_t total_steps = p_work.number_cycles + 2;
+
+    if (p_work.timer_game >= p_work.period)
+    {
+        p_work.timer_game = 0;
+        counter_number++;
+        off_all();
+
+        if (counter_number > total_steps)
+        {
+            off_all();
+            start_play = 2;
+            flag_zumer = 1;
+            return;
+        }
+        else
+        {
+            setLedTarget(rand_pam[counter_number], 1);
+        }
+    }
+
+    if (counter_number <= total_steps)
+    {
+        count_timer = 0;
+        if (flag_beg == 0)
+        {
+            setLedTarget(rand_pam[counter_number], 1);
+        }
+    }
+    else
+    {
+        off_all();
+        start_play = 2;
+        flag_zumer = 1;
+    }
+
+    if (flag_beg == 0)
+    {
+        p_work.timer_game++;
+    }
+}
+
+void checkReleasePam(void)
+{
+    if (flag_beg == 10 && p_work.mode == game_pam)
+    {
+        if (pam_rel >= 10 || READ_BIT(GPIOA->IDR, (1U << pam_rel)))
+        {
+            HAL_Delay(15);
+            if (pam_rel >= 10 || READ_BIT(GPIOA->IDR, (1U << pam_rel)))
+            {
+                off_all();
+                flag_beg = 0;
+            }
+        }
+    }
+}
+
+/*
+ * ==============================================================================
+ * PAM2: То же самое двумя руками: на каждом шаге горят 2 мишени.
+ *       Шаги 1 и 2 — показ (не трогать). Шаг N >= 3 — гасится одновременным
+ *       нажатием двумя руками на пару мишеней из шага N-2.
+ * ==============================================================================
+ */
+void randomNumberPam2(void)
+{
+    srand(time_random + (uint8_t)HAL_GetTick());
+    uint8_t total_steps = p_work.number_cycles + 2;
+
+    for (uint8_t i = 1; i <= total_steps; i++)
+    {
+        uint8_t p1, p2;
+        do {
+            if (time_random > 50) { time_random = 0; } else { time_random++; }
+            p1 = rand() % 10;
+            p2 = rand() % 10;
+        } while (p1 == p2 ||
+                 (i == 1 && (p1 == 0 || p2 == 0)) ||
+                 (i >= 2 && (p1 == rand_pam2_one[i - 1] || p1 == rand_pam2_two[i - 1] ||
+                             p2 == rand_pam2_one[i - 1] || p2 == rand_pam2_two[i - 1])) ||
+                 (i >= 3 && (p1 == rand_pam2_one[i - 2] || p1 == rand_pam2_two[i - 2] ||
+                             p2 == rand_pam2_one[i - 2] || p2 == rand_pam2_two[i - 2])));
+        rand_pam2_one[i] = p1;
+        rand_pam2_two[i] = p2;
+    }
+}
+
+void pollPam2Buttons(void)
+{
+    if (start_play != 1 || flag_beg != 0 || p_work.mode != game_pam2 || pam2_hit_done)
+        return;
+    if (counter_number < 3 || counter_number > p_work.number_cycles + 2)
+        return;
+
+    uint8_t t1 = rand_pam2_one[counter_number - 2];
+    uint8_t t2 = rand_pam2_two[counter_number - 2];
+
+    if (chekInputBotton(GPIOA, t1))
+    {
+        pam2_latch1 = 1;
+    }
+    if (chekInputBotton(GPIOA, t2))
+    {
+        pam2_latch2 = 1;
+    }
+
+    if (pam2_latch1 && pam2_latch2 && pam2_scored_cycle != counter_number)
+    {
+        pam2_scored_cycle = counter_number;
+        if (p_work.bal < p_work.number_cycles)
+        {
+            p_work.bal++;
+        }
+        pam2_hit_done = 1;
+        off_all();
+        flag_beg = 10;
+        p_work.timer_game = p_work.period;
+        Zumer();
+    }
+}
+
+void pam2(void)
+{
+    uint8_t total_steps = p_work.number_cycles + 2;
+
+    if (p_work.timer_game >= p_work.period)
+    {
+        p_work.timer_game = 0;
+        counter_number++;
+        pam2_hit_done = 0;
+        pam2_latch1 = 0;
+        pam2_latch2 = 0;
+        off_all();
+
+        if (counter_number > total_steps)
+        {
+            off_all();
+            start_play = 2;
+            flag_zumer = 1;
+            return;
+        }
+        else
+        {
+            setLedTarget(rand_pam2_one[counter_number], 1);
+            setLedTarget(rand_pam2_two[counter_number], 1);
+        }
+    }
+
+    if (counter_number <= total_steps)
+    {
+        count_timer = 0;
+        if (flag_beg == 0 && !pam2_hit_done)
+        {
+            setLedTarget(rand_pam2_one[counter_number], 1);
+            setLedTarget(rand_pam2_two[counter_number], 1);
+        }
+    }
+    else
+    {
+        off_all();
+        start_play = 2;
+        flag_zumer = 1;
+    }
+
+    if (flag_beg == 0)
+    {
+        p_work.timer_game++;
+    }
+}
+
+void checkReleasePam2(void)
+{
+    if (flag_beg == 10 && p_work.mode == game_pam2)
+    {
+        if (counter_number >= 3)
+        {
+            uint8_t t1 = rand_pam2_one[counter_number - 2];
+            uint8_t t2 = rand_pam2_two[counter_number - 2];
+            if (READ_BIT(GPIOA->IDR, (1U << t1)) && READ_BIT(GPIOA->IDR, (1U << t2)))
+            {
+                HAL_Delay(15);
+                if (READ_BIT(GPIOA->IDR, (1U << t1)) && READ_BIT(GPIOA->IDR, (1U << t2)))
+                {
+                    off_all();
+                    pam2_latch1 = 0;
+                    pam2_latch2 = 0;
+                    flag_beg = 0;
+                }
+            }
+        }
+        else
+        {
+            pam2_latch1 = 0;
+            pam2_latch2 = 0;
+            flag_beg = 0;
         }
     }
 }

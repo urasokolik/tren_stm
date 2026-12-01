@@ -8,9 +8,9 @@ extern I2C_HandleTypeDef hi2c1;
 FLASH_EraseInitTypeDef MyStruct;
 uint32_t errors;
 
-/* Массивы индивидуальных настроек темпа и количества для всех 12 игр */
-uint16_t game_period[12];
-uint16_t game_cicles[12];
+/* Массивы индивидуальных настроек темпа и количества для всех 14 игр */
+uint16_t game_period[14];
+uint16_t game_cicles[14];
 
 /* ==============================================================================
  * Поддержка внешней EEPROM I2C: AT24C02B (256 байт, адрес 0xA0)
@@ -127,7 +127,7 @@ void SystemMem (void)
 	button._reset = FLASH_Read(ADDRESS_RESET);
 	p_work.mode   = FLASH_Read(ADDRESS_MODE);
 
-	if (p_work.mode > 11)
+	if (p_work.mode > 13)
 	{
 		p_work.mode = game_beg; /* Режим по умолчанию: BEG */
 	}
@@ -153,7 +153,7 @@ void SystemMem (void)
 		eeprom_valid = 1;
 	}
 
-	for (uint8_t m = 0; m < 12; m++)
+	for (uint8_t m = 0; m < 14; m++)
 	{
 		if (eeprom_valid)
 		{

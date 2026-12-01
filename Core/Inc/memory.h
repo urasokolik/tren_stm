@@ -3,8 +3,8 @@
 #include "main.h"
 extern struct adc_k button;
 extern ADC_HandleTypeDef hadc1;
-extern uint16_t game_period[12];
-extern uint16_t game_cicles[12];
+extern uint16_t game_period[14];
+extern uint16_t game_cicles[14];
 uint8_t read_memory(uint8_t data);
 void write_memory(uint8_t addr, uint8_t data);
 uint16_t read_adcn(void);
@@ -71,7 +71,9 @@ enum game {
 	mem_game,         // MEM
 	game_mem_double,  // MEM2
 	game_color_pair,  // DVA
-	test              // TST
+	test,             // TST
+	game_pam,         // PAM (1 рука, через 1 шаг назад)
+	game_pam2         // PAM2 (2 руки, через 1 шаг назад)
 };
 ////////////////////////////////////////////////
 

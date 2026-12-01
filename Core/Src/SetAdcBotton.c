@@ -165,6 +165,14 @@ void indication (void)
 				lcd_goto(12, 0);
 				lcd_string("TST ");
 				break;
+		    case game_pam:
+				lcd_goto(12, 0);
+				lcd_string("PAM ");
+				break;
+		    case game_pam2:
+				lcd_goto(12, 0);
+				lcd_string("PAM2");
+				break;
 		}
 }
 
