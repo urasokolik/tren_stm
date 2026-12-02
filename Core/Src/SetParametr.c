@@ -355,7 +355,7 @@ void SetMode(void)                              // Set mode GAME
                 if (HAL_GetTick() - hold_time > 500) break;
                 HAL_Delay(10);
             }
-            /* Плавная автопрокрутка при удержании до жесткого упора на PAM2 (13) */
+            /* Плавная автопрокрутка при удержании до жесткого упора на TST (13) */
             while (bt_plus())
             {
                 if (p_work.mode < 13)

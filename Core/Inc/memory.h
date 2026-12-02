@@ -70,10 +70,10 @@ enum game {
 	game_inv4,        // OBR2 (ранее INV4)
 	mem_game,         // MEM
 	game_mem_double,  // MEM2
-	game_color_pair,  // DVA
-	test,             // TST
 	game_pam,         // PAM (1 рука, через 1 шаг назад)
-	game_pam2         // PAM2 (2 руки, через 1 шаг назад)
+	game_pam2,        // PAM2 (2 руки, через 1 шаг назад)
+	game_color_pair,  // DVA
+	test              // TST
 };
 ////////////////////////////////////////////////
 
