@@ -289,6 +289,11 @@ void TIM1_UP_TIM10_IRQHandler(void)
 /* USER CODE END TIM1_UP_TIM10_IRQn 1 */
 }
 
+void EXTI3_IRQHandler(void)
+{
+  HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_3);
+}
+
 /**
   * @brief This function handles EXTI line[15:10] interrupts.
   */
@@ -300,13 +305,7 @@ void EXTI15_10_IRQHandler(void)
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_10);
   /* USER CODE BEGIN EXTI15_10_IRQn 1 */
 
-  static uint32_t last_exti_tick = 0;
-  uint32_t now = HAL_GetTick();
-  if (now - last_exti_tick > 250)
-  {
-      last_exti_tick = now;
-      flag_onoff = 1;
-  }
+  /* Кнопка на PB10 удалена; управление питанием перенесено на PA3 */
 
   /* USER CODE END EXTI15_10_IRQn 1 */
 }

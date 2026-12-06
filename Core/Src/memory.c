@@ -71,48 +71,32 @@ uint16_t read_adcn (void)
 
 uint8_t bt_ok(void)
 {
-	return (read_adcn() < 35) ? 1 : 0;
+	/* Программ. / OK — PA0 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
-#define ADC_TOLERANCE 80
-
-static uint8_t check_adc_match(uint16_t adc, uint16_t target, uint16_t range_min, uint16_t range_max)
+uint8_t bt_power(void)
 {
-	if (target >= 20 && target <= 1000)
-	{
-		uint16_t low = (target > ADC_TOLERANCE) ? (target - ADC_TOLERANCE) : 0;
-		uint16_t high = target + ADC_TOLERANCE;
-		if (adc >= low && adc <= high)
-		{
-			return 1;
-		}
-	}
-	if (adc >= range_min && adc <= range_max)
-	{
-		return 1;
-	}
-	return 0;
+	/* Вкл / Выкл (двойное нажатие) — PA3 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_3) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
 uint8_t bt_reset(void)
 {
-	uint16_t adc = read_adcn();
-	/* White button: RESET (~823, window 720..950) */
-	return check_adc_match(adc, button._reset, 720, 950);
+	/* Reset / Выбор режима — PA9 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_9) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
 uint8_t bt_plus(void)
 {
-	uint16_t adc = read_adcn();
-	/* Green button: PLUS (~560, window 420..680) */
-	return check_adc_match(adc, button._plus, 420, 680);
+	/* Плюс (+) — PA5 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_5) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
 uint8_t bt_minus(void)
 {
-	uint16_t adc = read_adcn();
-	/* Blue button: MINUS (~250, window 50..380) */
-	return check_adc_match(adc, button._minus, 50, 380);
+	/* Минус (-) — PA1 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
 uint16_t FLASH_Read(uint32_t address)

@@ -58,6 +58,7 @@ uint8_t bt_reset(void);
 uint8_t bt_plus(void);
 uint8_t bt_minus(void);
 uint8_t bt_ok(void);
+uint8_t bt_power(void);
 ////////////////////////////////////////////////////////////////
 enum game {
 	game_beg = 0,     // BEG

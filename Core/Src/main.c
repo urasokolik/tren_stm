@@ -64,7 +64,134 @@ void reset_inv_scored_cycle(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static uint8_t check_power_double_click(void)
+{
+    static uint8_t prev_pressed = 0;
+    static uint8_t click_count = 0;
+    static uint32_t first_click_tick = 0;
+    static uint32_t last_debounce_tick = 0;
 
+    uint8_t pressed = bt_power();
+    uint32_t now = HAL_GetTick();
+
+    if (pressed != prev_pressed && (now - last_debounce_tick) >= 25)
+    {
+        last_debounce_tick = now;
+        prev_pressed = pressed;
+
+        if (pressed)
+        {
+            if (click_count == 0 || (now - first_click_tick) > 600)
+            {
+                click_count = 1;
+                first_click_tick = now;
+            }
+            else
+            {
+                click_count = 0;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static void enter_sleep_until_double_click(void)
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    start_play = 3;
+    game_armed = 0;
+    step = 0;
+    p_work.bal = 0;
+    flag_beg = 0;
+    flag_zumer = 0;
+    off_all();
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, GPIO_PIN_RESET);
+
+    /* Выключаем дисплей и подсветку */
+    ledon = 0;
+    lcd_clear();
+    write_comanda(0x08);
+
+    /* Ждём отпускания PA3 после второго клика выключения */
+    while (bt_power()) { HAL_Delay(10); }
+    HAL_Delay(100);
+
+    HAL_TIM_Base_Stop_IT(&htim10);
+
+    while (1)
+    {
+        /* Настраиваем PA3 (in4_Pin) как внешнее прерывание для пробуждения из STOP */
+        GPIO_InitStruct.Pin = GPIO_PIN_3;
+        GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+        GPIO_InitStruct.Pull = GPIO_PULLUP;
+        HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+        __HAL_GPIO_EXTI_CLEAR_IT(GPIO_PIN_3);
+        HAL_NVIC_SetPriority(EXTI3_IRQn, 0, 0);
+        HAL_NVIC_EnableIRQ(EXTI3_IRQn);
+
+        HAL_SuspendTick();
+        HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);
+
+        /* Пробуждение по фронту на PA3: восстанавливаем тактирование 84 МГц и SysTick */
+        SystemClock_Config();
+        HAL_ResumeTick();
+
+        HAL_NVIC_DisableIRQ(EXTI3_IRQn);
+        GPIO_InitStruct.Pin = GPIO_PIN_3;
+        GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+        GPIO_InitStruct.Pull = GPIO_PULLUP;
+        HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+        HAL_Delay(25); /* Антидребезг первого нажатия */
+        if (!bt_power())
+        {
+            continue; /* Помеха — снова в сон */
+        }
+
+        /* Ждём отпускания первого нажатия */
+        while (bt_power()) { HAL_Delay(10); }
+        HAL_Delay(25);
+
+        /* Ждём второе нажатие в течение 600 мс (двойное нажатие для включения) */
+        uint32_t wait_start = HAL_GetTick();
+        uint8_t second_click = 0;
+        while ((HAL_GetTick() - wait_start) < 600)
+        {
+            if (bt_power())
+            {
+                HAL_Delay(25);
+                if (bt_power())
+                {
+                    second_click = 1;
+                    break;
+                }
+            }
+            HAL_Delay(5);
+        }
+
+        if (second_click)
+        {
+            while (bt_power()) { HAL_Delay(10); }
+            HAL_Delay(100);
+            break; /* Двойное нажатие подтверждено — просыпаемся! */
+        }
+    }
+
+    /* Восстанавливаем таймер, дисплей и режим ожидания Reset */
+    HAL_TIM_Base_Start_IT(&htim10);
+    __HAL_TIM_ENABLE_IT(&htim10, TIM_IT_UPDATE);
+
+    ledon = 1;
+    lcd_init();
+    indication();
+    off_all();
+    game_armed = 0;
+    start_play = 0;
+    step = 0;
+}
 /* USER CODE END 0 */
 
 /**
@@ -107,27 +234,12 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   off_all();
-  if (read_adcn() < 5)
-  {
-      HAL_Delay(100);
-      if (read_adcn() < 5)
-      {
-          Setbotton();
-      }
-  }
-  HAL_Delay(500);
+  HAL_Delay(300);
   SystemMem();
   indication();
-  if (p_work.mode != test)
-  {
-      on_one();       /* Зажигаем стартовую мишень при включении */
-      game_armed = 1; /* Игра взведена и готова к старту */
-  }
-  else
-  {
-      off_all();
-      game_armed = 0;
-  }
+  /* После включения ничего не горит; стартовая кнопка загорается только по Reset (PA9) */
+  off_all();
+  game_armed = 0;
   start_play = 0;
 
 while (1)
@@ -147,61 +259,19 @@ while (1)
         last_bal = p_work.bal;
     }
 
-    /* Кнопка включения/выключения питания (PB10, active-low) */
-    if (flag_onoff == 1 || (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_RESET))
+    /* Двойное нажатие PA3: выключение дисплея и уход контроллера в сон (STOP) из любой игры или ожидания */
+    if (check_power_double_click())
     {
-        HAL_Delay(30); /* Антидребезг */
-        if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_RESET || flag_onoff == 1)
-        {
-            start_play = 3;
-            ledon = 0;
-            lcd_clear();
-            p_work.bal = 0;
-            off_all();
+        enter_sleep_until_double_click();
+        last_bal = 255;
+    }
 
-            /* Ждём полного отпускания кнопки выключения */
-            while (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_RESET)
-            {
-                HAL_Delay(10);
-            }
-            HAL_Delay(100);
-
-            /* Режим ожидания/выключено: ждём повторного нажатия для включения */
-            while (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_SET)
-            {
-                HAL_Delay(50);
-            }
-
-            HAL_Delay(50); /* Антидребезг нажатия на включение */
-
-            /* Ждём отпускания */
-            while (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_RESET)
-            {
-                HAL_Delay(10);
-            }
-            HAL_Delay(100);
-
-            flag_onoff = 0; /* СБРОС ФЛАГА: предотвращает повторный вход в цикл */
-            ledon = 1;
-            indication();
-            if (p_work.mode != test)
-            {
-                on_one();
-                game_armed = 1;
-            }
-            else
-            {
-                off_all();
-                game_armed = 0;
-            }
-            start_play = 0;
-            step = 0;
-            last_bal = 255;
-        }
-        else
-        {
-            flag_onoff = 0;
-        }
+    /* Синхронизация завершения MEM / MEM2: после окончания игры разрешаем вход в настройки по PA0 */
+    if ((p_work.mode == mem_game || p_work.mode == game_mem_double) && step == 5 && start_play != 0)
+    {
+        start_play = 0;
+        game_armed = 0;
+        off_all();
     }
 
 	if (flag_zumer == 1)
@@ -311,7 +381,8 @@ while (1)
 		}
 	}
 
-  if (start_play == 0)
+  /* Вход в настройки (PA0): только после завершения игры, когда ничего не горит (start_play == 0 && game_armed == 0) */
+  if (start_play == 0 && game_armed == 0 && p_work.mode != test)
   {
       if (bt_ok()) SetParametrPlay();
   }
@@ -407,44 +478,75 @@ while (1)
 
    if(time_random>50) {time_random=0;} else {time_random++;}       // ��������� Srand
 
-          if(bt_reset())
+          /* Reset / Выбор режима (PA9):
+             - Вне игры (start_play == 0): короткое нажатие взводит стартовую мишень (кроме TST),
+               удержание >= 600 мс открывает выбор режима (SetMode).
+             - Во время игры (start_play == 1): PA9 работает как игровая мишень №10;
+               только длинное удержание >= 1000 мс сбрасывает игру и открывает SetMode. */
+          static uint32_t reset_game_hold_start = 0;
+          if (start_play == 0)
           {
-              uint32_t press_start = HAL_GetTick();
-              uint8_t mode_entered = 0;
-
-              while (bt_reset())
+              reset_game_hold_start = 0;
+              if (bt_reset())
               {
-                  HAL_Delay(10);
-                  if ((HAL_GetTick() - press_start) >= 600)
+                  uint32_t press_start = HAL_GetTick();
+                  uint8_t mode_entered = 0;
+
+                  while (bt_reset())
                   {
-                      SetMode();
-                      mode_entered = 1;
-                      break;
+                      HAL_Delay(10);
+                      if ((HAL_GetTick() - press_start) >= 600)
+                      {
+                          SetMode();
+                          mode_entered = 1;
+                          break;
+                      }
                   }
-              }
 
-              if (!mode_entered)
+                  if (!mode_entered && p_work.mode != test)
+                  {
+                      /* Короткое нажатие RESET: сброс игры, сброс счёта, взведение стартовой мишени */
+                      off_all();
+                      p_work.bal = 0;
+                      last_bal = 255;
+                      reset_beg_scored_cycle();
+                      reset_inv_scored_cycle();
+                      reset_all_mode_latches();
+                      lcd_goto(14, 1);
+                      lcd_string("0 ");
+                      on_one();
+                      game_armed = 1; /* Взведено: стартовая мишень №1 горит, готова к пуску */
+                      start_play = 0;
+                      step = 0;
+                  }
+
+                  while (bt_reset()) { HAL_Delay(10); }
+                  HAL_Delay(50);
+              }
+          }
+          else if (bt_reset())
+          {
+              if (reset_game_hold_start == 0)
               {
-                  /* Короткое нажатие RESET: сброс игры, сброс счёта, взведение стартовой мишени */
+                  reset_game_hold_start = HAL_GetTick();
+              }
+              else if ((HAL_GetTick() - reset_game_hold_start) >= 1000)
+              {
+                  reset_game_hold_start = 0;
                   off_all();
                   p_work.bal = 0;
                   last_bal = 255;
-                  reset_beg_scored_cycle();
-                  reset_inv_scored_cycle();
-                  reset_all_mode_latches();
-                  lcd_goto(14, 1);
-                  lcd_string("0 ");
-                  if (p_work.mode != test)
-                  {
-                      on_one();
-                      game_armed = 1; /* Взведено: стартовая мишень №1 горит, готова к пуску */
-                  }
                   start_play = 0;
+                  game_armed = 0;
                   step = 0;
+                  SetMode();
+                  while (bt_reset()) { HAL_Delay(10); }
+                  HAL_Delay(50);
               }
-
-              while (bt_reset()) { HAL_Delay(10); }
-              HAL_Delay(50);
+          }
+          else
+          {
+              reset_game_hold_start = 0;
           }
 
     if (game_armed == 1 && (step==0 || step==5) && p_work.mode == mem_game && !in_one())
