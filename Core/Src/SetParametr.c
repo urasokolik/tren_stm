@@ -35,7 +35,14 @@ void SetParametrPlay (void)          // set speed and quantity
 {
     in_settings = 1;
     off_all();
-    while (bt_ok()) { HAL_Delay(10); }
+    {
+        uint32_t rel = HAL_GetTick();
+        while ((HAL_GetTick() - rel) < 50)
+        {
+            if (bt_ok()) rel = HAL_GetTick();
+            HAL_Delay(5);
+        }
+    }
 
     int i = position;
     if (i < 0 || i >= 6) i = 3; /* default: 10 cycles */
@@ -52,11 +59,16 @@ void SetParametrPlay (void)          // set speed and quantity
 
     while (1)
     {
-        /* Мгновенное подтверждение KOLV по кнопке OK (Красная) */
+        /* Мгновенное подтверждение KOLV по кнопке OK (PA0) */
         if (bt_ok())
         {
-            while (bt_ok()) { HAL_Delay(10); }
-            break;
+            HAL_Delay(20);
+            if (bt_ok())
+            {
+                while (bt_ok()) { HAL_Delay(10); }
+                HAL_Delay(50);
+                break;
+            }
         }
 
         /* Ровно 5 миганий перед автоматическим переходом к темпу */
@@ -329,16 +341,31 @@ void SetMode(void)                              // Set mode GAME
     lcd_string("                ");
     display_mode_name(p_work.mode);
 
-    /* Ждём, пока пользователь отпустит кнопку RESET */
-    while (bt_reset()) { HAL_Delay(10); }
+    /* Ждём, пока пользователь полностью отпустит кнопку RESET (60 мс без дребезга) */
+    {
+        uint32_t rel_start = HAL_GetTick();
+        while ((HAL_GetTick() - rel_start) < 60)
+        {
+            if (bt_reset() || bt_ok())
+            {
+                rel_start = HAL_GetTick();
+            }
+            HAL_Delay(5);
+        }
+    }
 
     while (1)
     {
-        /* Мгновенный выход и подтверждение по OK (Красная) или клику RESET (Белая) */
+        /* Мгновенное подтверждение и выход по OK (PA0) или клику RESET (PA9) */
         if (bt_ok() || bt_reset())
         {
-            while (bt_ok() || bt_reset()) { HAL_Delay(10); }
-            break;
+            HAL_Delay(20);
+            if (bt_ok() || bt_reset())
+            {
+                while (bt_ok() || bt_reset()) { HAL_Delay(10); }
+                HAL_Delay(50);
+                break;
+            }
         }
 
         if (bt_plus())

@@ -490,39 +490,49 @@ while (1)
               reset_game_hold_start = 0;
               if (bt_reset())
               {
-                  uint32_t press_start = HAL_GetTick();
-                  uint8_t mode_entered = 0;
-
-                  while (bt_reset())
+                  HAL_Delay(20); /* Антидребезг нажатия */
+                  if (bt_reset())
                   {
-                      HAL_Delay(10);
-                      if ((HAL_GetTick() - press_start) >= 500)
+                      uint32_t press_start = HAL_GetTick();
+                      uint32_t last_low = press_start;
+                      uint8_t mode_entered = 0;
+
+                      /* Допускаем кратковременный дребезг контакта до 40 мс при удержании */
+                      while (bt_reset() || (HAL_GetTick() - last_low) < 40)
                       {
-                          SetMode();
-                          mode_entered = 1;
-                          break;
+                          if (bt_reset())
+                          {
+                              last_low = HAL_GetTick();
+                          }
+                          if ((HAL_GetTick() - press_start) >= 500)
+                          {
+                              SetMode();
+                              mode_entered = 1;
+                              break;
+                          }
+                          HAL_Delay(10);
                       }
-                  }
 
-                  if (!mode_entered && p_work.mode != test)
-                  {
-                      /* Короткое нажатие RESET: сброс игры, сброс счёта, взведение стартовой мишени */
-                      off_all();
-                      p_work.bal = 0;
-                      last_bal = 255;
-                      reset_beg_scored_cycle();
-                      reset_inv_scored_cycle();
-                      reset_all_mode_latches();
-                      lcd_goto(14, 1);
-                      lcd_string("0 ");
-                      on_one();
-                      game_armed = 1; /* Взведено: стартовая мишень №1 горит, готова к пуску */
-                      start_play = 0;
-                      step = 0;
-                  }
+                      if (!mode_entered && p_work.mode != test)
+                      {
+                          /* Короткое нажатие RESET: сброс игры, сброс счёта, взведение стартовой мишени */
+                          off_all();
+                          p_work.bal = 0;
+                          last_bal = 255;
+                          reset_beg_scored_cycle();
+                          reset_inv_scored_cycle();
+                          reset_all_mode_latches();
+                          lcd_goto(14, 1);
+                          lcd_string("0 ");
+                          on_one();
+                          game_armed = 1; /* Взведено: стартовая мишень №1 горит, готова к пуску */
+                          start_play = 0;
+                          step = 0;
+                      }
 
-                  while (bt_reset()) { HAL_Delay(10); }
-                  HAL_Delay(50);
+                      while (bt_reset()) { HAL_Delay(10); }
+                      HAL_Delay(50);
+                  }
               }
           }
           else if (bt_reset())
