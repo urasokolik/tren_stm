@@ -6,6 +6,7 @@ extern uint16_t count_timer;
 extern uint8_t position;
 extern uint8_t start_play;
 extern uint8_t game_armed;
+extern uint8_t in_settings;
 
 static void display_mode_name(uint8_t mode)
 {
@@ -32,6 +33,8 @@ static void display_mode_name(uint8_t mode)
 
 void SetParametrPlay (void)          // set speed and quantity
 {
+    in_settings = 1;
+    off_all();
     while (bt_ok()) { HAL_Delay(10); }
 
     int i = position;
@@ -312,10 +315,13 @@ void SetParametrPlay (void)          // set speed and quantity
     off_all();
     game_armed = 0;
     start_play = 0;
+    in_settings = 0;
 }
 
 void SetMode(void)                              // Set mode GAME
 {
+    in_settings = 1;
+    off_all();
     /* Отображаем экран настройки */
     lcd_goto(0, 0);
     lcd_string("HACTP. MODE-");
@@ -400,10 +406,11 @@ void SetMode(void)                              // Set mode GAME
     lcd_clear();
     indication();
 
-    /* После настройки ничего не горит; стартовая кнопка загорится только по Reset */
+    /* После выбора режима ничего не горит; стартовая кнопка загорится только по Reset */
     off_all();
     game_armed = 0;
     start_play = 0;
+    in_settings = 0;
 }
 
 void  ZumerOk(void)

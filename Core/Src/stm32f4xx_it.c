@@ -44,7 +44,7 @@
 /* USER CODE BEGIN PV */
 extern uint16_t count_timer;
 extern param p_work;
-extern uint8_t start_play,counter_number,random_numder[10],timer_beg,flag_beg,count_zumer,flag_zumer,ledon,flag_onoff,step;
+extern uint8_t start_play,counter_number,random_numder[10],timer_beg,flag_beg,count_zumer,flag_zumer,ledon,flag_onoff,step,in_settings;
 //uint8_t static status=0;
 
 /* USER CODE END PV */
@@ -276,7 +276,7 @@ void TIM1_UP_TIM10_IRQHandler(void)
 		 pam2();
 	 }
 
-    if( p_work.mode==test && ledon==1)                                      // тест — вынесен в main loop
+    if( p_work.mode==test && ledon==1 && in_settings==0)                                      // тест — вынесен в main loop
 	 {
 		 testButton();
 	 }

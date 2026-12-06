@@ -41,6 +41,7 @@ const uint8_t temp_numder[6]={2,3,5,10,20,50};
 uint8_t game_armed=0;
 uint8_t time_random,random_numder[50],start_play=0,counter_number=0,flag_zumer=0,count_zumer=0,count_mem=0,rand_number_duble_one[50],rand_number_duble_two[50];
 uint8_t position=0, flag_onoff=0,mem_stop=0,result=0,cicl_mem=0;
+uint8_t in_settings=0;
 uint8_t prob1=0;
 uint8_t step=5 ;  // переменная шага программы.
 struct adc_k button;
@@ -495,7 +496,7 @@ while (1)
                   while (bt_reset())
                   {
                       HAL_Delay(10);
-                      if ((HAL_GetTick() - press_start) >= 600)
+                      if ((HAL_GetTick() - press_start) >= 500)
                       {
                           SetMode();
                           mode_entered = 1;
