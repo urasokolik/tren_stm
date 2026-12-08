@@ -95,8 +95,8 @@ uint8_t bt_plus(void)
 
 uint8_t bt_minus(void)
 {
-	/* Минус (-) — PA1 (active low) */
-	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) ? 1 : 0;
+	/* Минус (-) — PA2 (active low) */
+	return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_2) == GPIO_PIN_RESET) ? 1 : 0;
 }
 
 uint16_t FLASH_Read(uint32_t address)

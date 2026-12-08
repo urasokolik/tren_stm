@@ -2651,7 +2651,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
  .debug_line    0x00000000      0xd3d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
- .debug_str     0x00000000    0x919de C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
+ .debug_str     0x00000000    0x919e7 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
  .debug_frame   0x00000000      0x250 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.o
  .ARM.attributes
@@ -2922,7 +2922,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
  .debug_line    0x00000000      0xe79 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
- .debug_str     0x00000000    0x917b7 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
+ .debug_str     0x00000000    0x917c0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
  .debug_frame   0x00000000      0x250 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.o
  .ARM.attributes
@@ -3036,7 +3036,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
  .debug_line    0x00000000     0x1288 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
- .debug_str     0x00000000    0x91571 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
+ .debug_str     0x00000000    0x9157a C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
  .debug_frame   0x00000000       0xac C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.o
  .ARM.attributes
@@ -3160,7 +3160,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
  .debug_line    0x00000000      0x918 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
- .debug_str     0x00000000    0x91409 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
+ .debug_str     0x00000000    0x91412 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
  .debug_frame   0x00000000      0x174 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.o
  .ARM.attributes
@@ -3502,7 +3502,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
  .debug_line    0x00000000      0x61b C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
- .debug_str     0x00000000    0x911e2 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
+ .debug_str     0x00000000    0x911eb C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
  .ARM.attributes
                 0x00000000       0x34 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.o
@@ -3937,7 +3937,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
  .debug_line    0x00000000      0x696 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
- .debug_str     0x00000000    0x9177f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
+ .debug_str     0x00000000    0x91788 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
  .debug_frame   0x00000000       0x60 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c_ex.o
  .ARM.attributes
@@ -4188,7 +4188,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
  .debug_line    0x00000000      0x7e5 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
- .debug_str     0x00000000    0x91560 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
+ .debug_str     0x00000000    0x91569 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
  .debug_frame   0x00000000      0x15c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.o
  .ARM.attributes
@@ -4417,7 +4417,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x47 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
  .debug_macro   0x00000000      0x126 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
  .debug_line    0x00000000      0x993 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
- .debug_str     0x00000000    0x91512 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
+ .debug_str     0x00000000    0x9151b C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
  .debug_frame   0x00000000       0xf0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.o
  .ARM.attributes
@@ -4917,7 +4917,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x11 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
  .debug_macro   0x00000000      0xad8 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
  .debug_line    0x00000000       0x65 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
- .debug_str     0x00000000     0x2e4d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
+ .debug_str     0x00000000     0x2e56 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
  .comment       0x00000000       0x46 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
  .ARM.attributes
                 0x00000000       0x34 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_ll_adc.o
@@ -6603,16 +6603,16 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
  .debug_line    0x00018a3e     0x1809 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
 
 .debug_line_str
-                0x00000000      0x1f4
+                0x00000000      0x1fd
  .debug_line_str
-                0x00000000      0x1f4 C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
-                                 0x3e (size before relaxing)
+                0x00000000      0x1fd C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
+                                 0x47 (size before relaxing)
  .debug_line_str
-                0x000001f4       0xe1 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memchr.o)
+                0x000001fd       0xe1 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memchr.o)
  .debug_line_str
-                0x000001f4       0xc9 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_aeabi_uldivmod.o)
+                0x000001fd       0xc9 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_aeabi_uldivmod.o)
  .debug_line_str
-                0x000001f4       0xcd C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_dvmd_tls.o)
+                0x000001fd       0xcd C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_dvmd_tls.o)
 
 .debug_info     0x00000000    0x13195
  .debug_info    0x00000000       0x30 C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
@@ -6736,37 +6736,37 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
  .debug_aranges
                 0x00001268      0x168 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
 
-.debug_str      0x00000000    0x9d22c
- .debug_str     0x00000000    0x9d22c C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
-                                 0x5a (size before relaxing)
- .debug_str     0x0009d22c    0x958d9 C:\Work\tren_stm\Debug\Core\Src\beg.o
- .debug_str     0x0009d22c    0x958fc C:\Work\tren_stm\Debug\Core\Src\doubleGame.o
- .debug_str     0x0009d22c    0x95d07 C:\Work\tren_stm\Debug\Core\Src\i2c.o
- .debug_str     0x0009d22c    0x958c8 C:\Work\tren_stm\Debug\Core\Src\inverse.o
- .debug_str     0x0009d22c    0x9763e C:\Work\tren_stm\Debug\Core\Src\main.o
- .debug_str     0x0009d22c    0x96204 C:\Work\tren_stm\Debug\Core\Src\memory.o
- .debug_str     0x0009d22c    0x95736 C:\Work\tren_stm\Debug\Core\Src\memory_.o
- .debug_str     0x0009d22c    0x95f3e C:\Work\tren_stm\Debug\Core\Src\new_modes.o
- .debug_str     0x0009d22c    0x95917 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
- .debug_str     0x0009d22c    0x95a1f C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
- .debug_str     0x0009d22c    0x96663 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
- .debug_str     0x0009d22c    0x95f19 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
- .debug_str     0x0009d22c     0x9957 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
- .debug_str     0x0009d22c     0x7701 C:\Work\tren_stm\Debug\Core\Src\sysmem.o
- .debug_str     0x0009d22c    0x9579d C:\Work\tren_stm\Debug\Core\Src\system.o
- .debug_str     0x0009d22c    0x913af C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
- .debug_str     0x0009d22c    0x957b3 C:\Work\tren_stm\Debug\Core\Src\test.o
- .debug_str     0x0009d22c    0x91dd1 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
- .debug_str     0x0009d22c    0x9198a C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
- .debug_str     0x0009d22c    0x91af2 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
- .debug_str     0x0009d22c    0x9158d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
- .debug_str     0x0009d22c    0x916b0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
- .debug_str     0x0009d22c    0x9152a C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
- .debug_str     0x0009d22c    0x9236d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
- .debug_str     0x0009d22c    0x915e5 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
- .debug_str     0x0009d22c    0x917e3 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
- .debug_str     0x0009d22c    0x92717 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
- .debug_str     0x0009d22c    0x91f33 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
+.debug_str      0x00000000    0x9d235
+ .debug_str     0x00000000    0x9d235 C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
+                                 0x63 (size before relaxing)
+ .debug_str     0x0009d235    0x958e2 C:\Work\tren_stm\Debug\Core\Src\beg.o
+ .debug_str     0x0009d235    0x95905 C:\Work\tren_stm\Debug\Core\Src\doubleGame.o
+ .debug_str     0x0009d235    0x95d10 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+ .debug_str     0x0009d235    0x958d1 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+ .debug_str     0x0009d235    0x97647 C:\Work\tren_stm\Debug\Core\Src\main.o
+ .debug_str     0x0009d235    0x9620d C:\Work\tren_stm\Debug\Core\Src\memory.o
+ .debug_str     0x0009d235    0x9573f C:\Work\tren_stm\Debug\Core\Src\memory_.o
+ .debug_str     0x0009d235    0x95f47 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+ .debug_str     0x0009d235    0x95920 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
+ .debug_str     0x0009d235    0x95a28 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+ .debug_str     0x0009d235    0x9666c C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+ .debug_str     0x0009d235    0x95f22 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+ .debug_str     0x0009d235     0x9960 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+ .debug_str     0x0009d235     0x770a C:\Work\tren_stm\Debug\Core\Src\sysmem.o
+ .debug_str     0x0009d235    0x957a6 C:\Work\tren_stm\Debug\Core\Src\system.o
+ .debug_str     0x0009d235    0x913b8 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
+ .debug_str     0x0009d235    0x957bc C:\Work\tren_stm\Debug\Core\Src\test.o
+ .debug_str     0x0009d235    0x91dda C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+ .debug_str     0x0009d235    0x91993 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
+ .debug_str     0x0009d235    0x91afb C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+ .debug_str     0x0009d235    0x91596 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+ .debug_str     0x0009d235    0x916b9 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+ .debug_str     0x0009d235    0x91533 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+ .debug_str     0x0009d235    0x92376 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+ .debug_str     0x0009d235    0x915ee C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
+ .debug_str     0x0009d235    0x917ec C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+ .debug_str     0x0009d235    0x92720 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+ .debug_str     0x0009d235    0x91f3c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
 
 .debug_rnglists
                 0x00000000      0xf90
