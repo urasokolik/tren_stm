@@ -1,23 +1,22 @@
 #include "i2c.h"
 #include <stdio.h>
+#include <string.h>
 
 extern uint8_t ledon;
 
 /*
  * ==============================================================================
- * Драйвер цветного TFT-экрана 3.5" 480x320 (ILI9488) по аппаратному SPI2
- * Распайка:
- *   CS    -> PB0
- *   DC/RS -> PB1
- *   RESET -> PB10
- *   SCK   -> PB13 (SPI2_SCK, AF5)
- *   LED   -> PB14 (подсветка, опционально через ключ; или 3.3V через резистор)
- *   MOSI  -> PB15 (SPI2_MOSI, AF5)
+ * Драйвер цветного TFT-экрана 3.5" 320x480 (ILI9488) по аппаратному SPI2
+ * Портретная ориентация по эскизу заказчика:
+ *   Сверху: огромные 7-сегментные цифры БАЛЛЫ (2 разряда)
+ *   Снизу:  ИГРЫ: <режим>
+ *           КОЛВ: <число>
+ *           ТЕМП: <время>
  * ==============================================================================
  */
 
-#define TFT_W 480
-#define TFT_H 320
+#define TFT_W 320
+#define TFT_H 480
 
 #define TFT_CS_LOW()   (GPIOB->BSRR = (uint32_t)GPIO_PIN_0 << 16U)
 #define TFT_CS_HIGH()  (GPIOB->BSRR = GPIO_PIN_0)
@@ -28,35 +27,51 @@ extern uint8_t ledon;
 #define TFT_LED_ON()   (GPIOB->BSRR = GPIO_PIN_14)
 #define TFT_LED_OFF()  (GPIOB->BSRR = (uint32_t)GPIO_PIN_14 << 16U)
 
-/* Цвета RGB888 (для ILI9488 SPI 18-bit: передаются старшие 6 бит каждого канала) */
-#define RGB_BG_R      11
-#define RGB_BG_G      18
-#define RGB_BG_B      32
+/* Цвета RGB888 (для ILI9488 SPI 18-bit) */
+#define RGB_BG_R       11
+#define RGB_BG_G       18
+#define RGB_BG_B       32
 
-#define RGB_WHITE_R   248
-#define RGB_WHITE_G   250
-#define RGB_WHITE_B   252
+#define RGB_SEG_ON_R   74
+#define RGB_SEG_ON_G   222
+#define RGB_SEG_ON_B   128
 
-#define RGB_YELLOW_R  255
-#define RGB_YELLOW_G  212
-#define RGB_YELLOW_B  59
+#define RGB_SEG_OFF_R  22
+#define RGB_SEG_OFF_G  34
+#define RGB_SEG_OFF_B  56
 
-#define RGB_CYAN_R    56
-#define RGB_CYAN_G    189
-#define RGB_CYAN_B    248
+#define RGB_LABEL_R    203
+#define RGB_LABEL_G    213
+#define RGB_LABEL_B    225
 
-#define RGB_GREEN_R   74
-#define RGB_GREEN_G   222
-#define RGB_GREEN_B   128
+#define RGB_WHITE_R    248
+#define RGB_WHITE_G    250
+#define RGB_WHITE_B    252
 
-#define RGB_LINE_R    30
-#define RGB_LINE_G    64
-#define RGB_LINE_B    104
+#define RGB_YELLOW_R   255
+#define RGB_YELLOW_G   212
+#define RGB_YELLOW_B   59
+
+#define RGB_CYAN_R     56
+#define RGB_CYAN_G     189
+#define RGB_CYAN_B     248
+
+#define RGB_GREEN_R    74
+#define RGB_GREEN_G    222
+#define RGB_GREEN_B    128
+
+#define RGB_LINE_R     30
+#define RGB_LINE_G     64
+#define RGB_LINE_B     104
 
 static uint8_t cur_x = 0;
 static uint8_t cur_y = 0;
+static char row0_buf[17] = "                ";
+static char row1_buf[17] = "                ";
+static uint8_t last_bal_tens = 255;
+static uint8_t last_bal_ones = 255;
 
-/* Компактный шрифт 5x7 (ASCII 0x20..0x5F: пробел, цифры, знаки, заглавные A..Z) */
+/* Шрифт 5x7 ASCII (0x20..0x5A) */
 static const uint8_t font5x7[][5] = {
     {0x00,0x00,0x00,0x00,0x00}, /* ' ' 0x20 */
     {0x00,0x00,0x5F,0x00,0x00}, /* '!' 0x21 */
@@ -117,6 +132,42 @@ static const uint8_t font5x7[][5] = {
     {0x63,0x14,0x08,0x14,0x63}, /* 'X' 0x58 */
     {0x07,0x08,0x70,0x08,0x07}, /* 'Y' 0x59 */
     {0x61,0x51,0x49,0x45,0x43}, /* 'Z' 0x5A */
+};
+
+/* Кириллица 5x7 (заглавные А..Я: Unicode U+0410..U+042F) */
+static const uint8_t font5x7_cyr[32][5] = {
+    {0x7E,0x11,0x11,0x11,0x7E}, /* А */
+    {0x7F,0x49,0x49,0x49,0x31}, /* Б */
+    {0x7F,0x49,0x49,0x49,0x36}, /* В */
+    {0x7F,0x01,0x01,0x01,0x03}, /* Г */
+    {0x60,0x3E,0x21,0x3F,0x60}, /* Д */
+    {0x7F,0x49,0x49,0x49,0x41}, /* Е */
+    {0x63,0x14,0x7F,0x14,0x63}, /* Ж */
+    {0x22,0x41,0x49,0x49,0x36}, /* З */
+    {0x7F,0x10,0x08,0x04,0x7F}, /* И */
+    {0x7E,0x10,0x09,0x04,0x7E}, /* Й */
+    {0x7F,0x08,0x14,0x22,0x41}, /* К */
+    {0x40,0x3E,0x01,0x01,0x7F}, /* Л */
+    {0x7F,0x02,0x0C,0x02,0x7F}, /* М */
+    {0x7F,0x08,0x08,0x08,0x7F}, /* Н */
+    {0x3E,0x41,0x41,0x41,0x3E}, /* О */
+    {0x7F,0x01,0x01,0x01,0x7F}, /* П */
+    {0x7F,0x09,0x09,0x09,0x06}, /* Р */
+    {0x3E,0x41,0x41,0x41,0x22}, /* С */
+    {0x01,0x01,0x7F,0x01,0x01}, /* Т */
+    {0x07,0x48,0x48,0x48,0x3F}, /* У */
+    {0x0E,0x11,0x7F,0x11,0x0E}, /* Ф */
+    {0x63,0x14,0x08,0x14,0x63}, /* Х */
+    {0x3F,0x20,0x20,0x3F,0x60}, /* Ц */
+    {0x07,0x08,0x08,0x08,0x7F}, /* Ч */
+    {0x7F,0x40,0x7F,0x40,0x7F}, /* Ш */
+    {0x3F,0x20,0x3F,0x20,0x7F}, /* Щ */
+    {0x01,0x7F,0x48,0x48,0x30}, /* Ъ */
+    {0x7F,0x48,0x30,0x00,0x7F}, /* Ы */
+    {0x7F,0x48,0x48,0x48,0x30}, /* Ь */
+    {0x22,0x41,0x49,0x49,0x3E}, /* Э */
+    {0x7F,0x08,0x3E,0x41,0x3E}, /* Ю */
+    {0x46,0x29,0x19,0x09,0x7F}, /* Я */
 };
 
 static inline void spi2_tx(uint8_t b)
@@ -196,38 +247,9 @@ static void tft_fill_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
     TFT_CS_HIGH();
 }
 
-static void tft_draw_char_cell(uint8_t col, uint8_t row, char ch)
+static void tft_draw_glyph(uint16_t x0, uint16_t y0, uint8_t scale, uint16_t cell_w, uint16_t cell_h,
+                           const uint8_t *glyph, uint8_t fg_r, uint8_t fg_g, uint8_t fg_b)
 {
-    if (col >= 16 || row >= 2) return;
-
-    /* Верхняя строка y=0: масштаб 4 (ячейка 28x44). Нижняя y=1: масштаб 5 (ячейка 28x48) */
-    uint8_t scale = (row == 0) ? 4U : 5U;
-    uint16_t cell_w = 28U;
-    uint16_t cell_h = (row == 0) ? 44U : 48U;
-    uint16_t x0 = 16U + (uint16_t)col * cell_w;
-    uint16_t y0 = (row == 0) ? 44U : 184U;
-
-    uint8_t fg_r = RGB_WHITE_R, fg_g = RGB_WHITE_G, fg_b = RGB_WHITE_B;
-    if (row == 0 && col >= 12)
-    {
-        fg_r = RGB_YELLOW_R; fg_g = RGB_YELLOW_G; fg_b = RGB_YELLOW_B;
-    }
-    else if (row == 1)
-    {
-        if (col >= 10)
-        {
-            fg_r = RGB_GREEN_R; fg_g = RGB_GREEN_G; fg_b = RGB_GREEN_B;
-        }
-        else
-        {
-            fg_r = RGB_CYAN_R; fg_g = RGB_CYAN_G; fg_b = RGB_CYAN_B;
-        }
-    }
-
-    if (ch >= 'a' && ch <= 'z') ch -= ('a' - 'A');
-    uint8_t idx = (ch >= 0x20 && ch <= 0x5A) ? (uint8_t)(ch - 0x20) : 0U;
-    const uint8_t *glyph = font5x7[idx];
-
     uint16_t glyph_w = 5U * scale;
     uint16_t glyph_h = 7U * scale;
 
@@ -258,6 +280,192 @@ static void tft_draw_char_cell(uint8_t col, uint8_t row, char ch)
 
     spi2_wait_idle();
     TFT_CS_HIGH();
+}
+
+static void tft_draw_text_utf8(uint16_t x, uint16_t y, uint8_t scale,
+                               uint8_t fg_r, uint8_t fg_g, uint8_t fg_b,
+                               const char *str)
+{
+    uint16_t cell_w = 6U * scale;
+    uint16_t cell_h = 8U * scale;
+
+    while (*str != '\0')
+    {
+        uint8_t b0 = (uint8_t)str[0];
+        const uint8_t *glyph = font5x7[0];
+
+        if ((b0 == 0xD0 || b0 == 0xD1) && str[1] != '\0')
+        {
+            uint8_t b1 = (uint8_t)str[1];
+            uint16_t cp = ((uint16_t)(b0 & 0x1F) << 6) | (b1 & 0x3F);
+            if (cp >= 0x0410 && cp <= 0x042F)
+            {
+                glyph = font5x7_cyr[cp - 0x0410];
+            }
+            else if (cp >= 0x0430 && cp <= 0x044F)
+            {
+                glyph = font5x7_cyr[cp - 0x0430];
+            }
+            str += 2;
+        }
+        else
+        {
+            char ch = (char)b0;
+            if (ch >= 'a' && ch <= 'z') ch -= ('a' - 'A');
+            uint8_t idx = (ch >= 0x20 && ch <= 0x5A) ? (uint8_t)(ch - 0x20) : 0U;
+            glyph = font5x7[idx];
+            str += 1;
+        }
+
+        if (x + cell_w <= TFT_W)
+        {
+            tft_draw_glyph(x, y, scale, cell_w, cell_h, glyph, fg_r, fg_g, fg_b);
+            x += cell_w;
+        }
+    }
+}
+
+/* Огромная 7-сегментная цифра (сегменты A..G: биты 0..6) */
+static void tft_draw_7seg_digit(uint16_t x, uint16_t y, uint8_t digit)
+{
+    static const uint8_t seg_map[10] = {
+        0x3F, /* 0: A B C D E F */
+        0x06, /* 1: B C */
+        0x5B, /* 2: A B D E G */
+        0x4F, /* 3: A B C D G */
+        0x66, /* 4: B C F G */
+        0x6D, /* 5: A C D F G */
+        0x7D, /* 6: A C D E F G */
+        0x07, /* 7: A B C */
+        0x7F, /* 8: A B C D E F G */
+        0x6F  /* 9: A B C D F G */
+    };
+
+    const uint16_t w = 114;
+    const uint16_t h = 198;
+    const uint16_t t = 22;
+    const uint16_t half_h = (h - 3 * t) / 2; /* 66 */
+
+    uint8_t mask = (digit < 10) ? seg_map[digit] : 0x00;
+
+    #define SEG_COLOR(bit) \
+        ((mask & (1U << (bit))) ? RGB_SEG_ON_R : RGB_SEG_OFF_R), \
+        ((mask & (1U << (bit))) ? RGB_SEG_ON_G : RGB_SEG_OFF_G), \
+        ((mask & (1U << (bit))) ? RGB_SEG_ON_B : RGB_SEG_OFF_B)
+
+    /* A (верх) */
+    tft_fill_rect(x + t, y, w - 2 * t, t, SEG_COLOR(0));
+    /* B (право-верх) */
+    tft_fill_rect(x + w - t, y + t, t, half_h, SEG_COLOR(1));
+    /* C (право-низ) */
+    tft_fill_rect(x + w - t, y + 2 * t + half_h, t, half_h, SEG_COLOR(2));
+    /* D (низ) */
+    tft_fill_rect(x + t, y + h - t, w - 2 * t, t, SEG_COLOR(3));
+    /* E (лево-низ) */
+    tft_fill_rect(x, y + 2 * t + half_h, t, half_h, SEG_COLOR(4));
+    /* F (лево-верх) */
+    tft_fill_rect(x, y + t, t, half_h, SEG_COLOR(5));
+    /* G (середина) */
+    tft_fill_rect(x + t, y + t + half_h, w - 2 * t, t, SEG_COLOR(6));
+
+    #undef SEG_COLOR
+}
+
+static void tft_draw_score(uint8_t score)
+{
+    if (score > 99) score = 99;
+    uint8_t tens = score / 10;
+    uint8_t ones = score % 10;
+
+    if (tens != last_bal_tens)
+    {
+        tft_draw_7seg_digit(30, 24, tens);
+        last_bal_tens = tens;
+    }
+    if (ones != last_bal_ones)
+    {
+        tft_draw_7seg_digit(176, 24, ones);
+        last_bal_ones = ones;
+    }
+}
+
+static void tft_draw_labels(void)
+{
+    tft_fill_rect(20, 244, 280, 3, RGB_LINE_R, RGB_LINE_G, RGB_LINE_B);
+    tft_draw_text_utf8(24, 268, 4, RGB_LABEL_R, RGB_LABEL_G, RGB_LABEL_B, "ИГРЫ:");
+    tft_draw_text_utf8(24, 336, 4, RGB_LABEL_R, RGB_LABEL_G, RGB_LABEL_B, "КОЛВ:");
+    tft_draw_text_utf8(24, 404, 4, RGB_LABEL_R, RGB_LABEL_G, RGB_LABEL_B, "ТЕМП:");
+}
+
+static void tft_update_field(uint8_t row, uint8_t start_col)
+{
+    char tmp[8];
+    if (row == 0 && start_col >= 12)
+    {
+        memcpy(tmp, &row0_buf[12], 4);
+        tmp[4] = '\0';
+        tft_draw_text_utf8(168, 268, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, tmp);
+    }
+    else if (row == 0 && start_col >= 5 && strncmp(row0_buf, "KOLV:", 5) == 0)
+    {
+        memcpy(tmp, &row0_buf[5], 3);
+        tmp[3] = '\0';
+        tft_draw_text_utf8(168, 336, 4, RGB_WHITE_R, RGB_WHITE_G, RGB_WHITE_B, tmp);
+    }
+    else if (row == 1 && start_col >= 5 && start_col < 10 && strncmp(row1_buf, "TEMP:", 5) == 0)
+    {
+        memcpy(tmp, &row1_buf[5], 4);
+        tmp[4] = '\0';
+        tft_draw_text_utf8(168, 404, 4, RGB_CYAN_R, RGB_CYAN_G, RGB_CYAN_B, tmp);
+    }
+    else if (row == 1 && start_col >= 14)
+    {
+        uint8_t val = 0;
+        if (row1_buf[14] >= '0' && row1_buf[14] <= '9')
+        {
+            val = (uint8_t)(row1_buf[14] - '0');
+            if (row1_buf[15] >= '0' && row1_buf[15] <= '9')
+            {
+                val = (uint8_t)(val * 10 + (row1_buf[15] - '0'));
+            }
+        }
+        tft_draw_score(val);
+    }
+    else if (row == 0 && strncmp(row0_buf, "HACTP.", 6) == 0)
+    {
+        tft_fill_rect(0, 0, TFT_W, 240, RGB_BG_R, RGB_BG_G, RGB_BG_B);
+        last_bal_tens = 255;
+        last_bal_ones = 255;
+        tft_draw_text_utf8(40, 100, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, "ВЫБОР ИГРЫ");
+        tft_draw_labels();
+        memcpy(tmp, &row0_buf[12], 4);
+        tmp[4] = '\0';
+        tft_draw_text_utf8(168, 268, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, tmp);
+    }
+    else if (row == 0 && strstr(row0_buf, "YCTAHOBJEHO") != NULL)
+    {
+        tft_fill_rect(0, 0, TFT_W, 240, RGB_BG_R, RGB_BG_G, RGB_BG_B);
+        last_bal_tens = 255;
+        last_bal_ones = 255;
+        tft_draw_text_utf8(28, 100, 4, RGB_GREEN_R, RGB_GREEN_G, RGB_GREEN_B, "УСТАНОВЛЕНО");
+    }
+    else if (row == 0 && strncmp(row0_buf, "KOLV:", 5) == 0)
+    {
+        tft_draw_labels();
+        memcpy(tmp, &row0_buf[5], 3);
+        tmp[3] = '\0';
+        tft_draw_text_utf8(168, 336, 4, RGB_WHITE_R, RGB_WHITE_G, RGB_WHITE_B, tmp);
+    }
+    else if (row == 1 && strncmp(row1_buf, "TEMP:", 5) == 0)
+    {
+        memcpy(tmp, &row1_buf[5], 4);
+        tmp[4] = '\0';
+        tft_draw_text_utf8(168, 404, 4, RGB_CYAN_R, RGB_CYAN_G, RGB_CYAN_B, tmp);
+    }
+    else if (row == 1 && strncmp(&row1_buf[10], "BAL:", 4) == 0)
+    {
+        tft_draw_score(0);
+    }
 }
 
 static void tft_spi2_gpio_init(void)
@@ -308,6 +516,8 @@ void tft_sleep(uint8_t sleep)
         tft_cmd(0x28); /* Display OFF */
         tft_cmd(0x10); /* Sleep IN */
         TFT_LED_OFF();
+        last_bal_tens = 255;
+        last_bal_ones = 255;
     }
     else
     {
@@ -323,15 +533,19 @@ void lcd_goto(uint8_t x, uint8_t y)
 
 void lcd_string(const char *streeng)
 {
+    uint8_t start_col = cur_x;
+    char *dst = (cur_y == 0) ? row0_buf : row1_buf;
+
     while (*streeng != '\0')
     {
         if (cur_x < 16)
         {
-            tft_draw_char_cell(cur_x, cur_y, *streeng);
+            dst[cur_x] = *streeng;
             cur_x++;
         }
         streeng++;
     }
+    tft_update_field(cur_y, start_col);
 }
 
 void lcd_number(int num)
@@ -343,6 +557,13 @@ void lcd_number(int num)
 
 void lcd_clear(void)
 {
+    memset(row0_buf, ' ', 16);
+    memset(row1_buf, ' ', 16);
+    row0_buf[16] = '\0';
+    row1_buf[16] = '\0';
+    last_bal_tens = 255;
+    last_bal_ones = 255;
+
     if (ledon == 0)
     {
         tft_fill_rect(0, 0, TFT_W, TFT_H, 0, 0, 0);
@@ -350,7 +571,8 @@ void lcd_clear(void)
     else
     {
         tft_fill_rect(0, 0, TFT_W, TFT_H, RGB_BG_R, RGB_BG_G, RGB_BG_B);
-        tft_fill_rect(16, 136, 448, 4, RGB_LINE_R, RGB_LINE_G, RGB_LINE_B);
+        tft_draw_labels();
+        tft_draw_score(0);
     }
     cur_x = 0;
     cur_y = 0;
@@ -369,7 +591,7 @@ void lcd_init(void)
     TFT_RST_HIGH();
     HAL_Delay(120);
 
-    /* Инициализация ILI9488 (4-wire SPI, 18-bit RGB666, альбомная 480x320) */
+    /* Инициализация ILI9488 (4-wire SPI, 18-bit RGB666, портрет 320x480) */
     tft_cmd(0xE0);
     tft_data(0x00); tft_data(0x03); tft_data(0x09); tft_data(0x08); tft_data(0x16);
     tft_data(0x0A); tft_data(0x3F); tft_data(0x78); tft_data(0x4C); tft_data(0x09);
@@ -384,8 +606,8 @@ void lcd_init(void)
     tft_cmd(0xC1); tft_data(0x41);
     tft_cmd(0xC5); tft_data(0x00); tft_data(0x12); tft_data(0x80);
 
-    tft_cmd(0x36); tft_data(0x28); /* Landscape 480x320 (MV=1, BGR=1) */
-    tft_cmd(0x3A); tft_data(0x66); /* 18-bit/pixel (обязательно для SPI ILI9488) */
+    tft_cmd(0x36); tft_data(0x48); /* Портретная ориентация 320x480 (MX=1, BGR=1) */
+    tft_cmd(0x3A); tft_data(0x66); /* 18-bit/pixel для SPI ILI9488 */
     tft_cmd(0xB0); tft_data(0x00);
     tft_cmd(0xB1); tft_data(0xA0);
     tft_cmd(0xB4); tft_data(0x02);
