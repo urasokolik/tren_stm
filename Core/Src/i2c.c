@@ -24,8 +24,8 @@ extern uint8_t ledon;
 #define TFT_DC_DATA()  (GPIOB->BSRR = GPIO_PIN_1)
 #define TFT_RST_LOW()  (GPIOB->BSRR = (uint32_t)GPIO_PIN_10 << 16U)
 #define TFT_RST_HIGH() (GPIOB->BSRR = GPIO_PIN_10)
-#define TFT_LED_ON()   (GPIOB->BSRR = GPIO_PIN_14)
-#define TFT_LED_OFF()  (GPIOB->BSRR = (uint32_t)GPIO_PIN_14 << 16U)
+#define TFT_LED_ON()   (GPIOB->BSRR = (uint32_t)GPIO_PIN_14 << 16U) /* PNP (2N5401): 0 = Вкл */
+#define TFT_LED_OFF()  (GPIOB->BSRR = GPIO_PIN_14)                  /* PNP (2N5401): 1 = Выкл */
 
 /* Цвета RGB888 (для ILI9488 SPI 18-bit) */
 #define RGB_BG_R       11
