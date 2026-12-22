@@ -320,6 +320,7 @@ void SetParametrPlay (void)          // set speed and quantity
     p_work.number_cycles = temp_numder[position];
     p_work.period = (uint8_t)game_period[p_work.mode];
     int_mem_write();
+    in_settings = 0;
     lcd_clear();
     indication();
 
@@ -327,7 +328,6 @@ void SetParametrPlay (void)          // set speed and quantity
     off_all();
     game_armed = 0;
     start_play = 0;
-    in_settings = 0;
 }
 
 void SetMode(void)                              // Set mode GAME
@@ -430,6 +430,7 @@ void SetMode(void)                              // Set mode GAME
     p_work.number_cycles = temp_numder[position];
     p_work.period = (uint8_t)game_period[p_work.mode];
     int_mem_write();
+    in_settings = 0;
     lcd_clear();
     indication();
 
@@ -437,7 +438,6 @@ void SetMode(void)                              // Set mode GAME
     off_all();
     game_armed = 0;
     start_play = 0;
-    in_settings = 0;
 }
 
 void  ZumerOk(void)

@@ -3,6 +3,7 @@
 #include <string.h>
 
 extern uint8_t ledon;
+extern uint8_t in_settings;
 
 /*
  * ==============================================================================
@@ -32,37 +33,33 @@ extern uint8_t ledon;
 #define RGB_BG_G       18
 #define RGB_BG_B       32
 
-#define RGB_SEG_ON_R   74
-#define RGB_SEG_ON_G   222
-#define RGB_SEG_ON_B   128
+#define RGB_SEG_ON_R   0
+#define RGB_SEG_ON_G   255
+#define RGB_SEG_ON_B   64
 
-#define RGB_SEG_OFF_R  22
-#define RGB_SEG_OFF_G  34
-#define RGB_SEG_OFF_B  56
+#define RGB_SEG_OFF_R  20
+#define RGB_SEG_OFF_G  32
+#define RGB_SEG_OFF_B  52
 
-#define RGB_LABEL_R    203
-#define RGB_LABEL_G    213
-#define RGB_LABEL_B    225
-
-#define RGB_WHITE_R    248
-#define RGB_WHITE_G    250
-#define RGB_WHITE_B    252
+#define RGB_LABEL_R    40
+#define RGB_LABEL_G    160
+#define RGB_LABEL_B    255
 
 #define RGB_YELLOW_R   255
-#define RGB_YELLOW_G   212
-#define RGB_YELLOW_B   59
+#define RGB_YELLOW_G   230
+#define RGB_YELLOW_B   0
 
-#define RGB_CYAN_R     56
-#define RGB_CYAN_G     189
-#define RGB_CYAN_B     248
+#define RGB_RED_R      255
+#define RGB_RED_G      45
+#define RGB_RED_B      45
 
-#define RGB_GREEN_R    74
-#define RGB_GREEN_G    222
-#define RGB_GREEN_B    128
+#define RGB_GREEN_R    0
+#define RGB_GREEN_G    255
+#define RGB_GREEN_B    64
 
 #define RGB_LINE_R     30
-#define RGB_LINE_G     64
-#define RGB_LINE_B     104
+#define RGB_LINE_G     80
+#define RGB_LINE_B     140
 
 static uint8_t cur_x = 0;
 static uint8_t cur_y = 0;
@@ -325,7 +322,35 @@ static void tft_draw_text_utf8(uint16_t x, uint16_t y, uint8_t scale,
     }
 }
 
-/* Огромная 7-сегментная цифра (сегменты A..G: биты 0..6) */
+static void tft_draw_hseg(uint16_t x, uint16_t y, uint16_t len, uint16_t thick,
+                          uint8_t r, uint8_t g, uint8_t b)
+{
+    uint16_t bevel = thick / 2;
+    for (uint16_t dy = 0; dy < thick; dy++)
+    {
+        uint16_t inset = (dy < bevel) ? (bevel - dy) : (dy - bevel + 1);
+        if (inset * 2 < len)
+        {
+            tft_fill_rect(x + inset, y + dy, len - 2 * inset, 1, r, g, b);
+        }
+    }
+}
+
+static void tft_draw_vseg(uint16_t x, uint16_t y, uint16_t len, uint16_t thick,
+                          uint8_t r, uint8_t g, uint8_t b)
+{
+    uint16_t bevel = thick / 2;
+    for (uint16_t dx = 0; dx < thick; dx++)
+    {
+        uint16_t inset = (dx < bevel) ? (bevel - dx) : (dx - bevel + 1);
+        if (inset * 2 < len)
+        {
+            tft_fill_rect(x + dx, y + inset, 1, len - 2 * inset, r, g, b);
+        }
+    }
+}
+
+/* Скошенная 7-сегментная цифра (современный стиль LED-табло) */
 static void tft_draw_7seg_digit(uint16_t x, uint16_t y, uint8_t digit)
 {
     static const uint8_t seg_map[10] = {
@@ -343,8 +368,10 @@ static void tft_draw_7seg_digit(uint16_t x, uint16_t y, uint8_t digit)
 
     const uint16_t w = 114;
     const uint16_t h = 198;
-    const uint16_t t = 22;
-    const uint16_t half_h = (h - 3 * t) / 2; /* 66 */
+    const uint16_t t = 20;
+    const uint16_t g = 4; /* зазор между сегментами */
+    const uint16_t hlen = w - t - 2 * g;
+    const uint16_t vlen = (h - t) / 2 - 2 * g;
 
     uint8_t mask = (digit < 10) ? seg_map[digit] : 0x00;
 
@@ -354,19 +381,19 @@ static void tft_draw_7seg_digit(uint16_t x, uint16_t y, uint8_t digit)
         ((mask & (1U << (bit))) ? RGB_SEG_ON_B : RGB_SEG_OFF_B)
 
     /* A (верх) */
-    tft_fill_rect(x + t, y, w - 2 * t, t, SEG_COLOR(0));
+    tft_draw_hseg(x + t / 2 + g, y, hlen, t, SEG_COLOR(0));
     /* B (право-верх) */
-    tft_fill_rect(x + w - t, y + t, t, half_h, SEG_COLOR(1));
+    tft_draw_vseg(x + w - t, y + t / 2 + g, vlen, t, SEG_COLOR(1));
     /* C (право-низ) */
-    tft_fill_rect(x + w - t, y + 2 * t + half_h, t, half_h, SEG_COLOR(2));
+    tft_draw_vseg(x + w - t, y + h / 2 + g, vlen, t, SEG_COLOR(2));
     /* D (низ) */
-    tft_fill_rect(x + t, y + h - t, w - 2 * t, t, SEG_COLOR(3));
+    tft_draw_hseg(x + t / 2 + g, y + h - t, hlen, t, SEG_COLOR(3));
     /* E (лево-низ) */
-    tft_fill_rect(x, y + 2 * t + half_h, t, half_h, SEG_COLOR(4));
+    tft_draw_vseg(x, y + h / 2 + g, vlen, t, SEG_COLOR(4));
     /* F (лево-верх) */
-    tft_fill_rect(x, y + t, t, half_h, SEG_COLOR(5));
+    tft_draw_vseg(x, y + t / 2 + g, vlen, t, SEG_COLOR(5));
     /* G (середина) */
-    tft_fill_rect(x + t, y + t + half_h, w - 2 * t, t, SEG_COLOR(6));
+    tft_draw_hseg(x + t / 2 + g, y + (h - t) / 2, hlen, t, SEG_COLOR(6));
 
     #undef SEG_COLOR
 }
@@ -400,23 +427,28 @@ static void tft_draw_labels(void)
 static void tft_update_field(uint8_t row, uint8_t start_col)
 {
     char tmp[8];
+    /* Значения: ярко-красные во время настройки (in_settings == 1), ярко-жёлтые в обычном режиме */
+    uint8_t vr = in_settings ? RGB_RED_R : RGB_YELLOW_R;
+    uint8_t vg = in_settings ? RGB_RED_G : RGB_YELLOW_G;
+    uint8_t vb = in_settings ? RGB_RED_B : RGB_YELLOW_B;
+
     if (row == 0 && start_col >= 12)
     {
         memcpy(tmp, &row0_buf[12], 4);
         tmp[4] = '\0';
-        tft_draw_text_utf8(168, 268, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, tmp);
+        tft_draw_text_utf8(168, 268, 4, vr, vg, vb, tmp);
     }
     else if (row == 0 && start_col >= 5 && strncmp(row0_buf, "KOLV:", 5) == 0)
     {
         memcpy(tmp, &row0_buf[5], 3);
         tmp[3] = '\0';
-        tft_draw_text_utf8(168, 336, 4, RGB_WHITE_R, RGB_WHITE_G, RGB_WHITE_B, tmp);
+        tft_draw_text_utf8(168, 336, 4, vr, vg, vb, tmp);
     }
     else if (row == 1 && start_col >= 5 && start_col < 10 && strncmp(row1_buf, "TEMP:", 5) == 0)
     {
         memcpy(tmp, &row1_buf[5], 4);
         tmp[4] = '\0';
-        tft_draw_text_utf8(168, 404, 4, RGB_CYAN_R, RGB_CYAN_G, RGB_CYAN_B, tmp);
+        tft_draw_text_utf8(168, 404, 4, vr, vg, vb, tmp);
     }
     else if (row == 1 && start_col >= 14)
     {
@@ -436,11 +468,11 @@ static void tft_update_field(uint8_t row, uint8_t start_col)
         tft_fill_rect(0, 0, TFT_W, 240, RGB_BG_R, RGB_BG_G, RGB_BG_B);
         last_bal_tens = 255;
         last_bal_ones = 255;
-        tft_draw_text_utf8(40, 100, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, "ВЫБОР ИГРЫ");
+        tft_draw_text_utf8(40, 100, 4, RGB_RED_R, RGB_RED_G, RGB_RED_B, "ВЫБОР ИГРЫ");
         tft_draw_labels();
         memcpy(tmp, &row0_buf[12], 4);
         tmp[4] = '\0';
-        tft_draw_text_utf8(168, 268, 4, RGB_YELLOW_R, RGB_YELLOW_G, RGB_YELLOW_B, tmp);
+        tft_draw_text_utf8(168, 268, 4, vr, vg, vb, tmp);
     }
     else if (row == 0 && strstr(row0_buf, "YCTAHOBJEHO") != NULL)
     {
@@ -454,13 +486,13 @@ static void tft_update_field(uint8_t row, uint8_t start_col)
         tft_draw_labels();
         memcpy(tmp, &row0_buf[5], 3);
         tmp[3] = '\0';
-        tft_draw_text_utf8(168, 336, 4, RGB_WHITE_R, RGB_WHITE_G, RGB_WHITE_B, tmp);
+        tft_draw_text_utf8(168, 336, 4, vr, vg, vb, tmp);
     }
     else if (row == 1 && strncmp(row1_buf, "TEMP:", 5) == 0)
     {
         memcpy(tmp, &row1_buf[5], 4);
         tmp[4] = '\0';
-        tft_draw_text_utf8(168, 404, 4, RGB_CYAN_R, RGB_CYAN_G, RGB_CYAN_B, tmp);
+        tft_draw_text_utf8(168, 404, 4, vr, vg, vb, tmp);
     }
     else if (row == 1 && strncmp(&row1_buf[10], "BAL:", 4) == 0)
     {
