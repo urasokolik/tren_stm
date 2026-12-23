@@ -5253,7 +5253,7 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
                 0x08000000                g_pfnVectors
                 0x08000194                        . = ALIGN (0x4)
 
-.text           0x080001a0     0xdc70
+.text           0x080001a0     0xdcc4
                 0x080001a0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080001a0       0xa0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memchr.o)
@@ -5391,792 +5391,792 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
  .text.tft_update_field
                 0x08001b50      0x32c C:\Work\tren_stm\Debug\Core\Src\i2c.o
  .text.tft_spi2_gpio_init
-                0x08001e7c       0xd0 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x08001e7c       0xf8 C:\Work\tren_stm\Debug\Core\Src\i2c.o
  .text.tft_sleep
-                0x08001f4c       0x68 C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x08001f4c                tft_sleep
+                0x08001f74       0x68 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x08001f74                tft_sleep
  .text.lcd_goto
-                0x08001fb4       0x40 C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x08001fb4                lcd_goto
+                0x08001fdc       0x40 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x08001fdc                lcd_goto
  .text.lcd_string
-                0x08001ff4       0x78 C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x08001ff4                lcd_string
+                0x0800201c       0x78 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x0800201c                lcd_string
  .text.lcd_number
-                0x0800206c       0x2c C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x0800206c                lcd_number
+                0x08002094       0x2c C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x08002094                lcd_number
  .text.lcd_clear
-                0x08002098       0xac C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x08002098                lcd_clear
+                0x080020c0       0xac C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x080020c0                lcd_clear
  .text.lcd_init
-                0x08002144      0x1d8 C:\Work\tren_stm\Debug\Core\Src\i2c.o
-                0x08002144                lcd_init
- .text.invert   0x0800231c      0x178 C:\Work\tren_stm\Debug\Core\Src\inverse.o
-                0x0800231c                invert
+                0x0800216c      0x1d8 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x0800216c                lcd_init
+ .text.invert   0x08002344      0x178 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+                0x08002344                invert
  .text.onLedInvert
-                0x08002494       0xd4 C:\Work\tren_stm\Debug\Core\Src\inverse.o
-                0x08002494                onLedInvert
+                0x080024bc       0xd4 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+                0x080024bc                onLedInvert
  .text.reset_inv_scored_cycle
-                0x08002568       0x18 C:\Work\tren_stm\Debug\Core\Src\inverse.o
-                0x08002568                reset_inv_scored_cycle
+                0x08002590       0x18 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+                0x08002590                reset_inv_scored_cycle
  .text.ifBottonOnInvert
-                0x08002580       0xe8 C:\Work\tren_stm\Debug\Core\Src\inverse.o
-                0x08002580                ifBottonOnInvert
+                0x080025a8       0xe8 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+                0x080025a8                ifBottonOnInvert
  .text.chekBottonInvert
-                0x08002668       0x30 C:\Work\tren_stm\Debug\Core\Src\inverse.o
-                0x08002668                chekBottonInvert
+                0x08002690       0x30 C:\Work\tren_stm\Debug\Core\Src\inverse.o
+                0x08002690                chekBottonInvert
  .text.check_power_double_click
-                0x08002698       0x84 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x080026c0       0x84 C:\Work\tren_stm\Debug\Core\Src\main.o
  .text.enter_sleep_until_double_click
-                0x0800271c      0x2a4 C:\Work\tren_stm\Debug\Core\Src\main.o
- .text.main     0x080029c0      0xe84 C:\Work\tren_stm\Debug\Core\Src\main.o
-                0x080029c0                main
+                0x08002744      0x2a4 C:\Work\tren_stm\Debug\Core\Src\main.o
+ .text.main     0x080029e8      0xe84 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x080029e8                main
  .text.SystemClock_Config
-                0x08003844       0xd4 C:\Work\tren_stm\Debug\Core\Src\main.o
-                0x08003844                SystemClock_Config
+                0x0800386c       0xd4 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x0800386c                SystemClock_Config
  .text.MX_ADC1_Init
-                0x08003918       0xa8 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x08003940       0xa8 C:\Work\tren_stm\Debug\Core\Src\main.o
  .text.MX_I2C1_Init
-                0x080039c0       0x5c C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x080039e8       0x5c C:\Work\tren_stm\Debug\Core\Src\main.o
  .text.MX_TIM10_Init
-                0x08003a1c       0x48 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x08003a44       0x48 C:\Work\tren_stm\Debug\Core\Src\main.o
  .text.MX_GPIO_Init
-                0x08003a64      0x170 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x08003a8c      0x19c C:\Work\tren_stm\Debug\Core\Src\main.o
  .text.Error_Handler
-                0x08003bd4        0xc C:\Work\tren_stm\Debug\Core\Src\main.o
-                0x08003bd4                Error_Handler
+                0x08003c28        0xc C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x08003c28                Error_Handler
  .text.at24c02_is_present
-                0x08003be0       0x24 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003be0                at24c02_is_present
+                0x08003c34       0x24 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003c34                at24c02_is_present
  .text.at24c02_write_byte
-                0x08003c04       0x48 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003c04                at24c02_write_byte
+                0x08003c58       0x48 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003c58                at24c02_write_byte
  .text.at24c02_read_byte
-                0x08003c4c       0x44 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003c4c                at24c02_read_byte
- .text.bt_ok    0x08003c90       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003c90                bt_ok
+                0x08003ca0       0x44 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003ca0                at24c02_read_byte
+ .text.bt_ok    0x08003ce4       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003ce4                bt_ok
  .text.bt_power
-                0x08003cb0       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003cb0                bt_power
+                0x08003d04       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003d04                bt_power
  .text.bt_reset
-                0x08003cd0       0x24 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003cd0                bt_reset
- .text.bt_plus  0x08003cf4       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003cf4                bt_plus
+                0x08003d24       0x24 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003d24                bt_reset
+ .text.bt_plus  0x08003d48       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003d48                bt_plus
  .text.bt_minus
-                0x08003d14       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003d14                bt_minus
+                0x08003d68       0x20 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003d68                bt_minus
  .text.FLASH_Read
-                0x08003d34       0x1a C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003d34                FLASH_Read
- *fill*         0x08003d4e        0x2 
+                0x08003d88       0x1a C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003d88                FLASH_Read
+ *fill*         0x08003da2        0x2 
  .text.SystemMem
-                0x08003d50      0x1e0 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003d50                SystemMem
+                0x08003da4      0x1e0 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003da4                SystemMem
  .text.int_mem_write
-                0x08003f30      0x2c0 C:\Work\tren_stm\Debug\Core\Src\memory.o
-                0x08003f30                int_mem_write
+                0x08003f84      0x2c0 C:\Work\tren_stm\Debug\Core\Src\memory.o
+                0x08003f84                int_mem_write
  .text.memory_game
-                0x080041f0       0x24 C:\Work\tren_stm\Debug\Core\Src\memory_.o
-                0x080041f0                memory_game
+                0x08004244       0x24 C:\Work\tren_stm\Debug\Core\Src\memory_.o
+                0x08004244                memory_game
  .text.getPartnerTarget
-                0x08004214       0x1e C:\Work\tren_stm\Debug\Core\Src\new_modes.o
- *fill*         0x08004232        0x2 
+                0x08004268       0x1e C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+ *fill*         0x08004286        0x2 
  .text.reset_all_mode_latches
-                0x08004234      0x128 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004234                reset_all_mode_latches
+                0x08004288      0x128 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004288                reset_all_mode_latches
  .text.setLedTarget
-                0x0800435c      0x100 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x0800435c                setLedTarget
+                0x080043b0      0x100 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080043b0                setLedTarget
  .text.onLed8On2Off
-                0x0800445c       0xcc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x0800445c                onLed8On2Off
+                0x080044b0       0xcc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080044b0                onLed8On2Off
  .text.onLedColorPair
-                0x08004528       0xc4 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004528                onLedColorPair
+                0x0800457c       0xc4 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x0800457c                onLedColorPair
  .text.randomNumberBeg3
-                0x080045ec       0xdc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080045ec                randomNumberBeg3
+                0x08004640       0xdc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004640                randomNumberBeg3
  .text.pollBeg3Buttons
-                0x080046c8       0xfc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080046c8                pollBeg3Buttons
- .text.beg3     0x080047c4      0x284 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080047c4                beg3
+                0x0800471c       0xfc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x0800471c                pollBeg3Buttons
+ .text.beg3     0x08004818      0x284 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004818                beg3
  .text.checkReleaseBeg3
-                0x08004a48       0xf8 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004a48                checkReleaseBeg3
+                0x08004a9c       0xf8 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004a9c                checkReleaseBeg3
  .text.randomNumberBeg4
-                0x08004b40      0x170 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004b40                randomNumberBeg4
+                0x08004b94      0x170 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004b94                randomNumberBeg4
  .text.pollBeg4Buttons
-                0x08004cb0      0x180 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004cb0                pollBeg4Buttons
- .text.beg4     0x08004e30      0x310 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08004e30                beg4
+                0x08004d04      0x180 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004d04                pollBeg4Buttons
+ .text.beg4     0x08004e84      0x310 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08004e84                beg4
  .text.checkReleaseBeg4
-                0x08005140      0x158 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005140                checkReleaseBeg4
+                0x08005194      0x158 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005194                checkReleaseBeg4
  .text.randomNumberInvDouble
-                0x08005298      0x13c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005298                randomNumberInvDouble
+                0x080052ec      0x13c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080052ec                randomNumberInvDouble
  .text.pollInvDoubleButtons
-                0x080053d4      0x11c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080053d4                pollInvDoubleButtons
+                0x08005428      0x11c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005428                pollInvDoubleButtons
  .text.inv_double
-                0x080054f0      0x288 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080054f0                inv_double
+                0x08005544      0x288 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005544                inv_double
  .text.checkReleaseInvDouble
-                0x08005778      0x12c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005778                checkReleaseInvDouble
+                0x080057cc      0x12c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080057cc                checkReleaseInvDouble
  .text.randomNumberInv3
-                0x080058a4       0xdc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080058a4                randomNumberInv3
+                0x080058f8       0xdc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080058f8                randomNumberInv3
  .text.pollInv3Buttons
-                0x08005980       0xfc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005980                pollInv3Buttons
- .text.inv3     0x08005a7c      0x2d0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005a7c                inv3
+                0x080059d4       0xfc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080059d4                pollInv3Buttons
+ .text.inv3     0x08005ad0      0x2d0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005ad0                inv3
  .text.checkReleaseInv3
-                0x08005d4c       0xf8 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005d4c                checkReleaseInv3
+                0x08005da0       0xf8 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005da0                checkReleaseInv3
  .text.randomNumberInv4
-                0x08005e44      0x170 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005e44                randomNumberInv4
+                0x08005e98      0x170 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08005e98                randomNumberInv4
  .text.pollInv4Buttons
-                0x08005fb4      0x180 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08005fb4                pollInv4Buttons
- .text.inv4     0x08006134      0x290 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08006134                inv4
+                0x08006008      0x180 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006008                pollInv4Buttons
+ .text.inv4     0x08006188      0x290 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006188                inv4
  .text.checkReleaseInv4
-                0x080063c4      0x158 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080063c4                checkReleaseInv4
+                0x08006418      0x158 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006418                checkReleaseInv4
  .text.randomNumberMemDouble
-                0x0800651c      0x10c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x0800651c                randomNumberMemDouble
+                0x08006570      0x10c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006570                randomNumberMemDouble
  .text.mem_double_timer
-                0x08006628      0x184 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08006628                mem_double_timer
+                0x0800667c      0x184 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x0800667c                mem_double_timer
  .text.checkInputMemDouble
-                0x080067ac      0x228 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080067ac                checkInputMemDouble
+                0x08006800      0x228 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006800                checkInputMemDouble
  .text.randomNumberColorPair
-                0x080069d4      0x1c0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080069d4                randomNumberColorPair
+                0x08006a28      0x1c0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006a28                randomNumberColorPair
  .text.pollColorPairButtons
-                0x08006b94      0x19c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08006b94                pollColorPairButtons
+                0x08006be8      0x19c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006be8                pollColorPairButtons
  .text.color_pair
-                0x08006d30      0x20c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08006d30                color_pair
+                0x08006d84      0x20c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006d84                color_pair
  .text.checkReleaseColorPair
-                0x08006f3c      0x12c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08006f3c                checkReleaseColorPair
+                0x08006f90      0x12c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08006f90                checkReleaseColorPair
  .text.randomNumberPam
-                0x08007068       0xcc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007068                randomNumberPam
+                0x080070bc       0xcc C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080070bc                randomNumberPam
  .text.pollPamButtons
-                0x08007134      0x13c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007134                pollPamButtons
- .text.pam      0x08007270      0x220 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007270                pam
+                0x08007188      0x13c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08007188                pollPamButtons
+ .text.pam      0x080072c4      0x220 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080072c4                pam
  .text.checkReleasePam
-                0x08007490       0xe0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007490                checkReleasePam
+                0x080074e4       0xe0 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080074e4                checkReleasePam
  .text.randomNumberPam2
-                0x08007570      0x15c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007570                randomNumberPam2
+                0x080075c4      0x15c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080075c4                randomNumberPam2
  .text.pollPam2Buttons
-                0x080076cc      0x194 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x080076cc                pollPam2Buttons
- .text.pam2     0x08007860      0x26c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007860                pam2
+                0x08007720      0x194 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08007720                pollPam2Buttons
+ .text.pam2     0x080078b4      0x26c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x080078b4                pam2
  .text.checkReleasePam2
-                0x08007acc      0x14c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
-                0x08007acc                checkReleasePam2
+                0x08007b20      0x14c C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+                0x08007b20                checkReleasePam2
  .text.indication
-                0x08007c18      0x1fc C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
-                0x08007c18                indication
+                0x08007c6c      0x1fc C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
+                0x08007c6c                indication
  .text.RandomNumber
-                0x08007e14       0xb8 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
-                0x08007e14                RandomNumber
+                0x08007e68       0xb8 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
+                0x08007e68                RandomNumber
  .text.display_mode_name
-                0x08007ecc      0x110 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08007f20      0x110 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
  .text.SetParametrPlay
-                0x08007fdc      0x8e8 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x08007fdc                SetParametrPlay
- .text.SetMode  0x080088c4      0x374 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x080088c4                SetMode
- .text.ZumerOk  0x08008c38       0x4c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x08008c38                ZumerOk
+                0x08008030      0x8e8 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008030                SetParametrPlay
+ .text.SetMode  0x08008918      0x374 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008918                SetMode
+ .text.ZumerOk  0x08008c8c       0x4c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008c8c                ZumerOk
  .text.ZumerError
-                0x08008c84       0x2c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x08008c84                ZumerError
- .text.Zumer    0x08008cb0       0x44 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x08008cb0                Zumer
+                0x08008cd8       0x2c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008cd8                ZumerError
+ .text.Zumer    0x08008d04       0x44 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008d04                Zumer
  .text.proverka
-                0x08008cf4       0x5c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
-                0x08008cf4                proverka
+                0x08008d48       0x5c C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+                0x08008d48                proverka
  .text.HAL_MspInit
-                0x08008d50       0x50 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
-                0x08008d50                HAL_MspInit
+                0x08008da4       0x50 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+                0x08008da4                HAL_MspInit
  .text.HAL_ADC_MspInit
-                0x08008da0       0x88 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
-                0x08008da0                HAL_ADC_MspInit
+                0x08008df4       0x88 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+                0x08008df4                HAL_ADC_MspInit
  .text.HAL_I2C_MspInit
-                0x08008e28       0x90 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
-                0x08008e28                HAL_I2C_MspInit
+                0x08008e7c       0x90 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+                0x08008e7c                HAL_I2C_MspInit
  .text.HAL_TIM_Base_MspInit
-                0x08008eb8       0x50 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
-                0x08008eb8                HAL_TIM_Base_MspInit
+                0x08008f0c       0x50 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+                0x08008f0c                HAL_TIM_Base_MspInit
  .text.NMI_Handler
-                0x08008f08        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f08                NMI_Handler
+                0x08008f5c        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f5c                NMI_Handler
  .text.HardFault_Handler
-                0x08008f10        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f10                HardFault_Handler
+                0x08008f64        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f64                HardFault_Handler
  .text.MemManage_Handler
-                0x08008f18        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f18                MemManage_Handler
+                0x08008f6c        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f6c                MemManage_Handler
  .text.BusFault_Handler
-                0x08008f20        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f20                BusFault_Handler
+                0x08008f74        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f74                BusFault_Handler
  .text.UsageFault_Handler
-                0x08008f28        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f28                UsageFault_Handler
+                0x08008f7c        0x8 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f7c                UsageFault_Handler
  .text.SVC_Handler
-                0x08008f30        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f30                SVC_Handler
+                0x08008f84        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f84                SVC_Handler
  .text.DebugMon_Handler
-                0x08008f3e        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f3e                DebugMon_Handler
+                0x08008f92        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008f92                DebugMon_Handler
  .text.PendSV_Handler
-                0x08008f4c        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f4c                PendSV_Handler
+                0x08008fa0        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008fa0                PendSV_Handler
  .text.SysTick_Handler
-                0x08008f5a        0xc C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f5a                SysTick_Handler
- *fill*         0x08008f66        0x2 
+                0x08008fae        0xc C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008fae                SysTick_Handler
+ *fill*         0x08008fba        0x2 
  .text.TIM1_UP_TIM10_IRQHandler
-                0x08008f68      0x1b0 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08008f68                TIM1_UP_TIM10_IRQHandler
+                0x08008fbc      0x1b0 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x08008fbc                TIM1_UP_TIM10_IRQHandler
  .text.EXTI3_IRQHandler
-                0x08009118        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08009118                EXTI3_IRQHandler
+                0x0800916c        0xe C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x0800916c                EXTI3_IRQHandler
  .text.EXTI15_10_IRQHandler
-                0x08009126       0x10 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
-                0x08009126                EXTI15_10_IRQHandler
- .text._getpid  0x08009136       0x10 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x08009136                _getpid
- .text._kill    0x08009146       0x20 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x08009146                _kill
- .text._exit    0x08009166       0x16 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x08009166                _exit
- .text._read    0x0800917c       0x3a C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x0800917c                _read
- .text._write   0x080091b6       0x38 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x080091b6                _write
- .text._close   0x080091ee       0x18 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x080091ee                _close
- .text._fstat   0x08009206       0x20 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x08009206                _fstat
- .text._isatty  0x08009226       0x16 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x08009226                _isatty
- .text._lseek   0x0800923c       0x1a C:\Work\tren_stm\Debug\Core\Src\syscalls.o
-                0x0800923c                _lseek
- *fill*         0x08009256        0x2 
- .text._sbrk    0x08009258       0x6c C:\Work\tren_stm\Debug\Core\Src\sysmem.o
-                0x08009258                _sbrk
+                0x0800917a       0x10 C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+                0x0800917a                EXTI15_10_IRQHandler
+ .text._getpid  0x0800918a       0x10 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x0800918a                _getpid
+ .text._kill    0x0800919a       0x20 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x0800919a                _kill
+ .text._exit    0x080091ba       0x16 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x080091ba                _exit
+ .text._read    0x080091d0       0x3a C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x080091d0                _read
+ .text._write   0x0800920a       0x38 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x0800920a                _write
+ .text._close   0x08009242       0x18 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x08009242                _close
+ .text._fstat   0x0800925a       0x20 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x0800925a                _fstat
+ .text._isatty  0x0800927a       0x16 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x0800927a                _isatty
+ .text._lseek   0x08009290       0x1a C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+                0x08009290                _lseek
+ *fill*         0x080092aa        0x2 
+ .text._sbrk    0x080092ac       0x6c C:\Work\tren_stm\Debug\Core\Src\sysmem.o
+                0x080092ac                _sbrk
  .text.chekInputBotton
-                0x080092c4       0x30 C:\Work\tren_stm\Debug\Core\Src\system.o
-                0x080092c4                chekInputBotton
+                0x08009318       0x30 C:\Work\tren_stm\Debug\Core\Src\system.o
+                0x08009318                chekInputBotton
  .text.chekInputMem
-                0x080092f4       0x30 C:\Work\tren_stm\Debug\Core\Src\system.o
-                0x080092f4                chekInputMem
+                0x08009348       0x30 C:\Work\tren_stm\Debug\Core\Src\system.o
+                0x08009348                chekInputMem
  .text.SystemInit
-                0x08009324       0x24 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
-                0x08009324                SystemInit
+                0x08009378       0x24 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
+                0x08009378                SystemInit
  .text.testButton
-                0x08009348      0x128 C:\Work\tren_stm\Debug\Core\Src\test.o
-                0x08009348                testButton
+                0x0800939c      0x128 C:\Work\tren_stm\Debug\Core\Src\test.o
+                0x0800939c                testButton
  .text.HAL_Init
-                0x08009470       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x08009470                HAL_Init
+                0x080094c4       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x080094c4                HAL_Init
  .text.HAL_InitTick
-                0x080094b4       0x60 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x080094b4                HAL_InitTick
+                0x08009508       0x60 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x08009508                HAL_InitTick
  .text.HAL_IncTick
-                0x08009514       0x28 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x08009514                HAL_IncTick
+                0x08009568       0x28 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x08009568                HAL_IncTick
  .text.HAL_GetTick
-                0x0800953c       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x0800953c                HAL_GetTick
+                0x08009590       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x08009590                HAL_GetTick
  .text.HAL_Delay
-                0x08009554       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x08009554                HAL_Delay
+                0x080095a8       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x080095a8                HAL_Delay
  .text.HAL_SuspendTick
-                0x0800959c       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x0800959c                HAL_SuspendTick
+                0x080095f0       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x080095f0                HAL_SuspendTick
  .text.HAL_ResumeTick
-                0x080095bc       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
-                0x080095bc                HAL_ResumeTick
+                0x08009610       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+                0x08009610                HAL_ResumeTick
  .text.HAL_ADC_Init
-                0x080095dc       0x86 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
-                0x080095dc                HAL_ADC_Init
- *fill*         0x08009662        0x2 
+                0x08009630       0x86 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
+                0x08009630                HAL_ADC_Init
+ *fill*         0x080096b6        0x2 
  .text.HAL_ADC_ConfigChannel
-                0x08009664      0x244 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
-                0x08009664                HAL_ADC_ConfigChannel
+                0x080096b8      0x244 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
+                0x080096b8                HAL_ADC_ConfigChannel
  .text.ADC_Init
-                0x080098a8      0x1f8 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
+                0x080098fc      0x1f8 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
  .text.__NVIC_SetPriorityGrouping
-                0x08009aa0       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009af4       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.__NVIC_GetPriorityGrouping
-                0x08009ae8       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009b3c       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.__NVIC_EnableIRQ
-                0x08009b04       0x3c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009b58       0x3c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.__NVIC_DisableIRQ
-                0x08009b40       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009b94       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.__NVIC_SetPriority
-                0x08009b88       0x54 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009bdc       0x54 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.NVIC_EncodePriority
-                0x08009bdc       0x66 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
- *fill*         0x08009c42        0x2 
+                0x08009c30       0x66 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+ *fill*         0x08009c96        0x2 
  .text.SysTick_Config
-                0x08009c44       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009c98       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
  .text.HAL_NVIC_SetPriorityGrouping
-                0x08009c88       0x16 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
-                0x08009c88                HAL_NVIC_SetPriorityGrouping
+                0x08009cdc       0x16 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009cdc                HAL_NVIC_SetPriorityGrouping
  .text.HAL_NVIC_SetPriority
-                0x08009c9e       0x38 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
-                0x08009c9e                HAL_NVIC_SetPriority
+                0x08009cf2       0x38 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009cf2                HAL_NVIC_SetPriority
  .text.HAL_NVIC_EnableIRQ
-                0x08009cd6       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
-                0x08009cd6                HAL_NVIC_EnableIRQ
+                0x08009d2a       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009d2a                HAL_NVIC_EnableIRQ
  .text.HAL_NVIC_DisableIRQ
-                0x08009cf2       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
-                0x08009cf2                HAL_NVIC_DisableIRQ
+                0x08009d46       0x1c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009d46                HAL_NVIC_DisableIRQ
  .text.HAL_SYSTICK_Config
-                0x08009d0e       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
-                0x08009d0e                HAL_SYSTICK_Config
- *fill*         0x08009d26        0x2 
+                0x08009d62       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+                0x08009d62                HAL_SYSTICK_Config
+ *fill*         0x08009d7a        0x2 
  .text.HAL_FLASH_Program
-                0x08009d28       0xa8 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
-                0x08009d28                HAL_FLASH_Program
+                0x08009d7c       0xa8 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009d7c                HAL_FLASH_Program
  .text.HAL_FLASH_Unlock
-                0x08009dd0       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
-                0x08009dd0                HAL_FLASH_Unlock
+                0x08009e24       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009e24                HAL_FLASH_Unlock
  .text.HAL_FLASH_Lock
-                0x08009e14       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
-                0x08009e14                HAL_FLASH_Lock
+                0x08009e68       0x20 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009e68                HAL_FLASH_Lock
  .text.FLASH_WaitForLastOperation
-                0x08009e34       0x80 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
-                0x08009e34                FLASH_WaitForLastOperation
+                0x08009e88       0x80 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009e88                FLASH_WaitForLastOperation
  .text.FLASH_Program_DoubleWord
-                0x08009eb4       0x64 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009f08       0x64 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
  .text.FLASH_Program_Word
-                0x08009f18       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009f6c       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
  .text.FLASH_Program_HalfWord
-                0x08009f5c       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009fb0       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
  .text.FLASH_Program_Byte
-                0x08009fa4       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x08009ff8       0x44 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
  .text.FLASH_SetErrorCode
-                0x08009fe8       0xcc C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+                0x0800a03c       0xcc C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
  .text.HAL_FLASHEx_Erase
-                0x0800a0b4       0xe0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
-                0x0800a0b4                HAL_FLASHEx_Erase
+                0x0800a108       0xe0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+                0x0800a108                HAL_FLASHEx_Erase
  .text.FLASH_MassErase
-                0x0800a194       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+                0x0800a1e8       0x48 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
  .text.FLASH_Erase_Sector
-                0x0800a1dc       0x90 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
-                0x0800a1dc                FLASH_Erase_Sector
+                0x0800a230       0x90 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+                0x0800a230                FLASH_Erase_Sector
  .text.FLASH_FlushCaches
-                0x0800a26c       0x8c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
-                0x0800a26c                FLASH_FlushCaches
+                0x0800a2c0       0x8c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+                0x0800a2c0                FLASH_FlushCaches
  .text.HAL_GPIO_Init
-                0x0800a2f8      0x308 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
-                0x0800a2f8                HAL_GPIO_Init
+                0x0800a34c      0x308 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+                0x0800a34c                HAL_GPIO_Init
  .text.HAL_GPIO_ReadPin
-                0x0800a600       0x30 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
-                0x0800a600                HAL_GPIO_ReadPin
+                0x0800a654       0x30 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+                0x0800a654                HAL_GPIO_ReadPin
  .text.HAL_GPIO_WritePin
-                0x0800a630       0x32 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
-                0x0800a630                HAL_GPIO_WritePin
- *fill*         0x0800a662        0x2 
+                0x0800a684       0x32 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+                0x0800a684                HAL_GPIO_WritePin
+ *fill*         0x0800a6b6        0x2 
  .text.HAL_GPIO_EXTI_IRQHandler
-                0x0800a664       0x30 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
-                0x0800a664                HAL_GPIO_EXTI_IRQHandler
+                0x0800a6b8       0x30 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+                0x0800a6b8                HAL_GPIO_EXTI_IRQHandler
  .text.HAL_GPIO_EXTI_Callback
-                0x0800a694       0x16 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
-                0x0800a694                HAL_GPIO_EXTI_Callback
- *fill*         0x0800a6aa        0x2 
+                0x0800a6e8       0x16 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+                0x0800a6e8                HAL_GPIO_EXTI_Callback
+ *fill*         0x0800a6fe        0x2 
  .text.HAL_I2C_Init
-                0x0800a6ac      0x288 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
-                0x0800a6ac                HAL_I2C_Init
+                0x0800a700      0x288 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800a700                HAL_I2C_Init
  .text.HAL_I2C_Mem_Write
-                0x0800a934      0x1f4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
-                0x0800a934                HAL_I2C_Mem_Write
+                0x0800a988      0x1f4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800a988                HAL_I2C_Mem_Write
  .text.HAL_I2C_Mem_Read
-                0x0800ab28      0x44c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
-                0x0800ab28                HAL_I2C_Mem_Read
+                0x0800ab7c      0x44c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800ab7c                HAL_I2C_Mem_Read
  .text.HAL_I2C_IsDeviceReady
-                0x0800af74      0x25c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
-                0x0800af74                HAL_I2C_IsDeviceReady
+                0x0800afc8      0x25c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800afc8                HAL_I2C_IsDeviceReady
  .text.I2C_RequestMemoryWrite
-                0x0800b1d0      0x12c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b224      0x12c C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_RequestMemoryRead
-                0x0800b2fc      0x1d0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b350      0x1d0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_WaitOnFlagUntilTimeout
-                0x0800b4cc       0xae C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b520       0xae C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_WaitOnMasterAddressFlagUntilTimeout
-                0x0800b57a       0xfe C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b5ce       0xfe C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_WaitOnTXEFlagUntilTimeout
-                0x0800b678       0x82 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b6cc       0x82 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_WaitOnBTFFlagUntilTimeout
-                0x0800b6fa       0x82 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b74e       0x82 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_WaitOnRXNEFlagUntilTimeout
-                0x0800b77c       0xac C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+                0x0800b7d0       0xac C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
  .text.I2C_IsAcknowledgeFailed
-                0x0800b828       0x5e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
- *fill*         0x0800b886        0x2 
+                0x0800b87c       0x5e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+ *fill*         0x0800b8da        0x2 
  .text.HAL_PWR_EnterSTOPMode
-                0x0800b888       0x58 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
-                0x0800b888                HAL_PWR_EnterSTOPMode
+                0x0800b8dc       0x58 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
+                0x0800b8dc                HAL_PWR_EnterSTOPMode
  .text.HAL_RCC_OscConfig
-                0x0800b8e0      0x4f0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
-                0x0800b8e0                HAL_RCC_OscConfig
+                0x0800b934      0x4f0 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+                0x0800b934                HAL_RCC_OscConfig
  .text.HAL_RCC_ClockConfig
-                0x0800bdd0      0x1cc C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
-                0x0800bdd0                HAL_RCC_ClockConfig
+                0x0800be24      0x1cc C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+                0x0800be24                HAL_RCC_ClockConfig
  .text.HAL_RCC_GetSysClockFreq
-                0x0800bf9c      0x188 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
-                0x0800bf9c                HAL_RCC_GetSysClockFreq
+                0x0800bff0      0x188 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+                0x0800bff0                HAL_RCC_GetSysClockFreq
  .text.HAL_RCC_GetHCLKFreq
-                0x0800c124       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
-                0x0800c124                HAL_RCC_GetHCLKFreq
+                0x0800c178       0x18 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+                0x0800c178                HAL_RCC_GetHCLKFreq
  .text.HAL_RCC_GetPCLK1Freq
-                0x0800c13c       0x28 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
-                0x0800c13c                HAL_RCC_GetPCLK1Freq
+                0x0800c190       0x28 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+                0x0800c190                HAL_RCC_GetPCLK1Freq
  .text.HAL_TIM_Base_Init
-                0x0800c164       0x9e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c164                HAL_TIM_Base_Init
- *fill*         0x0800c202        0x2 
+                0x0800c1b8       0x9e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c1b8                HAL_TIM_Base_Init
+ *fill*         0x0800c256        0x2 
  .text.HAL_TIM_Base_Start_IT
-                0x0800c204       0xc4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c204                HAL_TIM_Base_Start_IT
+                0x0800c258       0xc4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c258                HAL_TIM_Base_Start_IT
  .text.HAL_TIM_Base_Stop_IT
-                0x0800c2c8       0x5e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c2c8                HAL_TIM_Base_Stop_IT
+                0x0800c31c       0x5e C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c31c                HAL_TIM_Base_Stop_IT
  .text.HAL_TIM_IRQHandler
-                0x0800c326      0x210 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c326                HAL_TIM_IRQHandler
+                0x0800c37a      0x210 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c37a                HAL_TIM_IRQHandler
  .text.HAL_TIM_PeriodElapsedCallback
-                0x0800c536       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c536                HAL_TIM_PeriodElapsedCallback
+                0x0800c58a       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c58a                HAL_TIM_PeriodElapsedCallback
  .text.HAL_TIM_OC_DelayElapsedCallback
-                0x0800c54a       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c54a                HAL_TIM_OC_DelayElapsedCallback
+                0x0800c59e       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c59e                HAL_TIM_OC_DelayElapsedCallback
  .text.HAL_TIM_IC_CaptureCallback
-                0x0800c55e       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c55e                HAL_TIM_IC_CaptureCallback
+                0x0800c5b2       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c5b2                HAL_TIM_IC_CaptureCallback
  .text.HAL_TIM_PWM_PulseFinishedCallback
-                0x0800c572       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c572                HAL_TIM_PWM_PulseFinishedCallback
+                0x0800c5c6       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c5c6                HAL_TIM_PWM_PulseFinishedCallback
  .text.HAL_TIM_TriggerCallback
-                0x0800c586       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c586                HAL_TIM_TriggerCallback
- *fill*         0x0800c59a        0x2 
+                0x0800c5da       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c5da                HAL_TIM_TriggerCallback
+ *fill*         0x0800c5ee        0x2 
  .text.TIM_Base_SetConfig
-                0x0800c59c      0x100 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
-                0x0800c59c                TIM_Base_SetConfig
+                0x0800c5f0      0x100 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+                0x0800c5f0                TIM_Base_SetConfig
  .text.HAL_TIMEx_CommutCallback
-                0x0800c69c       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
-                0x0800c69c                HAL_TIMEx_CommutCallback
+                0x0800c6f0       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
+                0x0800c6f0                HAL_TIMEx_CommutCallback
  .text.HAL_TIMEx_BreakCallback
-                0x0800c6b0       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
-                0x0800c6b0                HAL_TIMEx_BreakCallback
- .text.srand    0x0800c6c4       0x5c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
-                0x0800c6c4                srand
- .text.rand     0x0800c720       0x7c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
-                0x0800c720                rand
- .text.std      0x0800c79c       0x6c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c704       0x14 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
+                0x0800c704                HAL_TIMEx_BreakCallback
+ .text.srand    0x0800c718       0x5c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
+                0x0800c718                srand
+ .text.rand     0x0800c774       0x7c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
+                0x0800c774                rand
+ .text.std      0x0800c7f0       0x6c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
  .text.stdio_exit_handler
-                0x0800c808       0x18 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c85c       0x18 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
  .text.cleanup_stdio
-                0x0800c820       0x40 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c874       0x40 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
  .text.global_stdio_init.part.0
-                0x0800c860       0x40 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c8b4       0x40 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
  .text.__sfp_lock_acquire
-                0x0800c8a0        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
-                0x0800c8a0                __sfp_lock_acquire
+                0x0800c8f4        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c8f4                __sfp_lock_acquire
  .text.__sfp_lock_release
-                0x0800c8ac        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
-                0x0800c8ac                __sfp_lock_release
- .text.__sinit  0x0800c8b8       0x30 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
-                0x0800c8b8                __sinit
+                0x0800c900        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c900                __sfp_lock_release
+ .text.__sinit  0x0800c90c       0x30 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-findfp.o)
+                0x0800c90c                __sinit
  .text._fwalk_sglue
-                0x0800c8e8       0x3c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fwalk.o)
-                0x0800c8e8                _fwalk_sglue
+                0x0800c93c       0x3c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fwalk.o)
+                0x0800c93c                _fwalk_sglue
  .text.snprintf
-                0x0800c924       0x6c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-snprintf.o)
-                0x0800c924                sniprintf
-                0x0800c924                snprintf
- .text.__sread  0x0800c990       0x22 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
-                0x0800c990                __sread
+                0x0800c978       0x6c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-snprintf.o)
+                0x0800c978                sniprintf
+                0x0800c978                snprintf
+ .text.__sread  0x0800c9e4       0x22 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
+                0x0800c9e4                __sread
  .text.__swrite
-                0x0800c9b2       0x38 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
-                0x0800c9b2                __swrite
- .text.__sseek  0x0800c9ea       0x26 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
-                0x0800c9ea                __sseek
+                0x0800ca06       0x38 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
+                0x0800ca06                __swrite
+ .text.__sseek  0x0800ca3e       0x26 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
+                0x0800ca3e                __sseek
  .text.__sclose
-                0x0800ca10        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
-                0x0800ca10                __sclose
- .text.memset   0x0800ca18       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
-                0x0800ca18                memset
- .text.strncmp  0x0800ca28       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-strncmp.o)
-                0x0800ca28                strncmp
- .text.strstr   0x0800ca4c       0x2c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-strstr.o)
-                0x0800ca4c                strstr
+                0x0800ca64        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-stdio.o)
+                0x0800ca64                __sclose
+ .text.memset   0x0800ca6c       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
+                0x0800ca6c                memset
+ .text.strncmp  0x0800ca7c       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-strncmp.o)
+                0x0800ca7c                strncmp
+ .text.strstr   0x0800caa0       0x2c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-strstr.o)
+                0x0800caa0                strstr
  .text._close_r
-                0x0800ca78       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-closer.o)
-                0x0800ca78                _close_r
+                0x0800cacc       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-closer.o)
+                0x0800cacc                _close_r
  .text._lseek_r
-                0x0800ca98       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lseekr.o)
-                0x0800ca98                _lseek_r
- .text._read_r  0x0800cabc       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-readr.o)
-                0x0800cabc                _read_r
+                0x0800caec       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lseekr.o)
+                0x0800caec                _lseek_r
+ .text._read_r  0x0800cb10       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-readr.o)
+                0x0800cb10                _read_r
  .text._write_r
-                0x0800cae0       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-writer.o)
-                0x0800cae0                _write_r
- .text.__errno  0x0800cb04        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-errno.o)
-                0x0800cb04                __errno
+                0x0800cb34       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-writer.o)
+                0x0800cb34                _write_r
+ .text.__errno  0x0800cb58        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-errno.o)
+                0x0800cb58                __errno
  .text.__libc_init_array
-                0x0800cb10       0x48 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
-                0x0800cb10                __libc_init_array
+                0x0800cb64       0x48 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+                0x0800cb64                __libc_init_array
  .text.__retarget_lock_init_recursive
-                0x0800cb58        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
-                0x0800cb58                __retarget_lock_init_recursive
+                0x0800cbac        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
+                0x0800cbac                __retarget_lock_init_recursive
  .text.__retarget_lock_acquire_recursive
-                0x0800cb5a        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
-                0x0800cb5a                __retarget_lock_acquire_recursive
+                0x0800cbae        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
+                0x0800cbae                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x0800cb5c        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
-                0x0800cb5c                __retarget_lock_release_recursive
- .text.memcpy   0x0800cb5e       0x1c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memcpy-stub.o)
-                0x0800cb5e                memcpy
- *fill*         0x0800cb7a        0x2 
+                0x0800cbb0        0x2 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-lock.o)
+                0x0800cbb0                __retarget_lock_release_recursive
+ .text.memcpy   0x0800cbb2       0x1c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memcpy-stub.o)
+                0x0800cbb2                memcpy
+ *fill*         0x0800cbce        0x2 
  .text.__assert_func
-                0x0800cb7c       0x3c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-assert.o)
-                0x0800cb7c                __assert_func
- .text._free_r  0x0800cbb8       0x94 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-freer.o)
-                0x0800cbb8                _free_r
- .text.malloc   0x0800cc4c       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-malloc.o)
-                0x0800cc4c                malloc
+                0x0800cbd0       0x3c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-assert.o)
+                0x0800cbd0                __assert_func
+ .text._free_r  0x0800cc0c       0x94 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-freer.o)
+                0x0800cc0c                _free_r
+ .text.malloc   0x0800cca0       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-malloc.o)
+                0x0800cca0                malloc
  .text.sbrk_aligned
-                0x0800cc5c       0x44 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mallocr.o)
+                0x0800ccb0       0x44 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x0800cca0      0x100 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mallocr.o)
-                0x0800cca0                _malloc_r
+                0x0800ccf4      0x100 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mallocr.o)
+                0x0800ccf4                _malloc_r
  .text.__malloc_lock
-                0x0800cda0        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mlock.o)
-                0x0800cda0                __malloc_lock
+                0x0800cdf4        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mlock.o)
+                0x0800cdf4                __malloc_lock
  .text.__malloc_unlock
-                0x0800cdac        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mlock.o)
-                0x0800cdac                __malloc_unlock
+                0x0800ce00        0xc C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-mlock.o)
+                0x0800ce00                __malloc_unlock
  .text.__ssputs_r
-                0x0800cdb8       0xc0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
-                0x0800cdb8                __ssputs_r
+                0x0800ce0c       0xc0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800ce0c                __ssputs_r
  .text._svfprintf_r
-                0x0800ce78      0x1f8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
-                0x0800ce78                _svfiprintf_r
-                0x0800ce78                _svfprintf_r
+                0x0800cecc      0x1f8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800cecc                _svfiprintf_r
+                0x0800cecc                _svfprintf_r
  .text._printf_common
-                0x0800d070       0xda C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800d070                _printf_common
- *fill*         0x0800d14a        0x2 
+                0x0800d0c4       0xda C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800d0c4                _printf_common
+ *fill*         0x0800d19e        0x2 
  .text._printf_i
-                0x0800d14c      0x240 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800d14c                _printf_i
+                0x0800d1a0      0x240 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800d1a0                _printf_i
  .text.__sflush_r
-                0x0800d38c      0x104 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fflush.o)
-                0x0800d38c                __sflush_r
+                0x0800d3e0      0x104 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fflush.o)
+                0x0800d3e0                __sflush_r
  .text._fflush_r
-                0x0800d490       0x50 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fflush.o)
-                0x0800d490                _fflush_r
- .text.fprintf  0x0800d4e0       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fprintf.o)
-                0x0800d4e0                fiprintf
-                0x0800d4e0                fprintf
- .text.memmove  0x0800d504       0x32 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memmove.o)
-                0x0800d504                memmove
- *fill*         0x0800d536        0x2 
- .text._sbrk_r  0x0800d538       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-sbrkr.o)
-                0x0800d538                _sbrk_r
- .text.abort    0x0800d558        0xe C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-abort.o)
-                0x0800d558                abort
+                0x0800d4e4       0x50 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fflush.o)
+                0x0800d4e4                _fflush_r
+ .text.fprintf  0x0800d534       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fprintf.o)
+                0x0800d534                fiprintf
+                0x0800d534                fprintf
+ .text.memmove  0x0800d558       0x32 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memmove.o)
+                0x0800d558                memmove
+ *fill*         0x0800d58a        0x2 
+ .text._sbrk_r  0x0800d58c       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-sbrkr.o)
+                0x0800d58c                _sbrk_r
+ .text.abort    0x0800d5ac        0xe C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-abort.o)
+                0x0800d5ac                abort
  .text._realloc_r
-                0x0800d566       0x5c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-reallocr.o)
-                0x0800d566                _realloc_r
+                0x0800d5ba       0x5c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-reallocr.o)
+                0x0800d5ba                _realloc_r
  .text.__sfputc_r
-                0x0800d5c2       0x2e C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800d616       0x2e C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
  .text.__sfputs_r
-                0x0800d5f0       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800d5f0                __sfputs_r
+                0x0800d644       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800d644                __sfputs_r
  .text._vfprintf_r
-                0x0800d614      0x230 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800d614                _vfprintf_r
-                0x0800d614                _vfiprintf_r
+                0x0800d668      0x230 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800d668                _vfprintf_r
+                0x0800d668                _vfiprintf_r
  .text.__swbuf_r
-                0x0800d844       0x7c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-wbuf.o)
-                0x0800d844                __swbuf_r
+                0x0800d898       0x7c C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-wbuf.o)
+                0x0800d898                __swbuf_r
  .text.__swsetup_r
-                0x0800d8c0       0xa8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-wsetup.o)
-                0x0800d8c0                __swsetup_r
+                0x0800d914       0xa8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-wsetup.o)
+                0x0800d914                __swsetup_r
  .text._raise_r
-                0x0800d968       0x50 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signal.o)
-                0x0800d968                _raise_r
- .text.raise    0x0800d9b8       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signal.o)
-                0x0800d9b8                raise
- .text._kill_r  0x0800d9c8       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signalr.o)
-                0x0800d9c8                _kill_r
+                0x0800d9bc       0x50 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signal.o)
+                0x0800d9bc                _raise_r
+ .text.raise    0x0800da0c       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signal.o)
+                0x0800da0c                raise
+ .text._kill_r  0x0800da1c       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signalr.o)
+                0x0800da1c                _kill_r
  .text._getpid_r
-                0x0800d9ec        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signalr.o)
-                0x0800d9ec                _getpid_r
+                0x0800da40        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-signalr.o)
+                0x0800da40                _getpid_r
  .text._malloc_usable_size_r
-                0x0800d9f0       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-msizer.o)
-                0x0800d9f0                _malloc_usable_size_r
+                0x0800da44       0x10 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-msizer.o)
+                0x0800da44                _malloc_usable_size_r
  .text.__swhatbuf_r
-                0x0800da00       0x48 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-makebuf.o)
-                0x0800da00                __swhatbuf_r
+                0x0800da54       0x48 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-makebuf.o)
+                0x0800da54                __swhatbuf_r
  .text.__smakebuf_r
-                0x0800da48       0x72 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-makebuf.o)
-                0x0800da48                __smakebuf_r
- *fill*         0x0800daba        0x2 
+                0x0800da9c       0x72 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-makebuf.o)
+                0x0800da9c                __smakebuf_r
+ *fill*         0x0800db0e        0x2 
  .text._fstat_r
-                0x0800dabc       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fstatr.o)
-                0x0800dabc                _fstat_r
+                0x0800db10       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-fstatr.o)
+                0x0800db10                _fstat_r
  .text._isatty_r
-                0x0800dae0       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-isattyr.o)
-                0x0800dae0                _isatty_r
+                0x0800db34       0x20 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-isattyr.o)
+                0x0800db34                _isatty_r
  .text.__udivmoddi4
-                0x0800db00      0x2f8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
-                0x0800db00                __udivmoddi4
+                0x0800db54      0x2f8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
+                0x0800db54                __udivmoddi4
  *(.glue_7)
- .glue_7        0x0800ddf8        0x0 linker stubs
+ .glue_7        0x0800de4c        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x0800ddf8        0x0 linker stubs
+ .glue_7t       0x0800de4c        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x0800ddf8        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .eh_frame      0x0800de4c        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  *(.init)
- .init          0x0800ddf8        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x0800ddf8                _init
- .init          0x0800ddfc        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
+ .init          0x0800de4c        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x0800de4c                _init
+ .init          0x0800de50        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
  *(.fini)
- .fini          0x0800de04        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x0800de04                _fini
- .fini          0x0800de08        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
-                0x0800de10                        . = ALIGN (0x4)
-                0x0800de10                        _etext = .
+ .fini          0x0800de58        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x0800de58                _fini
+ .fini          0x0800de5c        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
+                0x0800de64                        . = ALIGN (0x4)
+                0x0800de64                        _etext = .
 
-.vfp11_veneer   0x0800de10        0x0
- .vfp11_veneer  0x0800de10        0x0 linker stubs
+.vfp11_veneer   0x0800de64        0x0
+ .vfp11_veneer  0x0800de64        0x0 linker stubs
 
-.v4_bx          0x0800de10        0x0
- .v4_bx         0x0800de10        0x0 linker stubs
+.v4_bx          0x0800de64        0x0
+ .v4_bx         0x0800de64        0x0 linker stubs
 
-.iplt           0x0800de10        0x0
- .iplt          0x0800de10        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+.iplt           0x0800de64        0x0
+ .iplt          0x0800de64        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.rodata         0x0800de10      0x4e8
-                0x0800de10                        . = ALIGN (0x4)
+.rodata         0x0800de64      0x4e8
+                0x0800de64                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x0800de10       0x7f C:\Work\tren_stm\Debug\Core\Src\i2c.o
- *fill*         0x0800de8f        0x1 
- .rodata        0x0800de90        0x7 C:\Work\tren_stm\Debug\Core\Src\main.o
- *fill*         0x0800de97        0x1 
- .rodata        0x0800de98        0x5 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
- *fill*         0x0800de9d        0x3 
- .rodata        0x0800dea0       0xb5 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
- *fill*         0x0800df55        0x3 
- .rodata        0x0800df58       0xc9 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+ .rodata        0x0800de64       0x7f C:\Work\tren_stm\Debug\Core\Src\i2c.o
+ *fill*         0x0800dee3        0x1 
+ .rodata        0x0800dee4        0x7 C:\Work\tren_stm\Debug\Core\Src\main.o
+ *fill*         0x0800deeb        0x1 
+ .rodata        0x0800deec        0x5 C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+ *fill*         0x0800def1        0x3 
+ .rodata        0x0800def4       0xb5 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
+ *fill*         0x0800dfa9        0x3 
+ .rodata        0x0800dfac       0xc9 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
  *(.rodata*)
- *fill*         0x0800e021        0x3 
+ *fill*         0x0800e075        0x3 
  .rodata.font5x7
-                0x0800e024      0x127 C:\Work\tren_stm\Debug\Core\Src\i2c.o
- *fill*         0x0800e14b        0x1 
+                0x0800e078      0x127 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+ *fill*         0x0800e19f        0x1 
  .rodata.font5x7_cyr
-                0x0800e14c       0xa0 C:\Work\tren_stm\Debug\Core\Src\i2c.o
+                0x0800e1a0       0xa0 C:\Work\tren_stm\Debug\Core\Src\i2c.o
  .rodata.seg_map.0
-                0x0800e1ec        0xa C:\Work\tren_stm\Debug\Core\Src\i2c.o
- *fill*         0x0800e1f6        0x2 
+                0x0800e240        0xa C:\Work\tren_stm\Debug\Core\Src\i2c.o
+ *fill*         0x0800e24a        0x2 
  .rodata.temp_numder
-                0x0800e1f8        0x6 C:\Work\tren_stm\Debug\Core\Src\main.o
-                0x0800e1f8                temp_numder
- *fill*         0x0800e1fe        0x2 
+                0x0800e24c        0x6 C:\Work\tren_stm\Debug\Core\Src\main.o
+                0x0800e24c                temp_numder
+ *fill*         0x0800e252        0x2 
  .rodata.AHBPrescTable
-                0x0800e200       0x10 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
-                0x0800e200                AHBPrescTable
+                0x0800e254       0x10 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
+                0x0800e254                AHBPrescTable
  .rodata.APBPrescTable
-                0x0800e210        0x8 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
-                0x0800e210                APBPrescTable
+                0x0800e264        0x8 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
+                0x0800e264                APBPrescTable
  .rodata.srand.str1.1
-                0x0800e218       0xdf C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
+                0x0800e26c       0xdf C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-rand.o)
                                  0x70 (size before relaxing)
  .rodata.__assert_func.str1.1
-                0x0800e2f7       0x3d C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-assert.o)
+                0x0800e34b       0x3d C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-assert.o)
  .rodata._svfprintf_r.str1.1
-                0x0800e2f7       0x11 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800e34b       0x11 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-svfprintf.o)
  .rodata._printf_i.str1.1
-                0x0800e2f7       0x22 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800e34b       0x22 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf_i.o)
  .rodata._vfprintf_r.str1.1
-                0x0800e2f7       0x11 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800e334                        . = ALIGN (0x4)
- *fill*         0x0800e2f7        0x1 
+                0x0800e34b       0x11 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800e388                        . = ALIGN (0x4)
+ *fill*         0x0800e34b        0x1 
 
-.ARM.extab      0x0800e2f8        0x0
-                0x0800e2f8                        . = ALIGN (0x4)
+.ARM.extab      0x0800e34c        0x0
+                0x0800e34c                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800e2f8                        . = ALIGN (0x4)
+                0x0800e34c                        . = ALIGN (0x4)
 
-.ARM            0x0800e2f8        0x8
-                0x0800e2f8                        . = ALIGN (0x4)
-                0x0800e2f8                        __exidx_start = .
+.ARM            0x0800e34c        0x8
+                0x0800e34c                        . = ALIGN (0x4)
+                0x0800e34c                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x0800e2f8        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memchr.o)
+ .ARM.exidx     0x0800e34c        0x8 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memchr.o)
  .ARM.exidx.text.__udivmoddi4
-                0x0800e300        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
+                0x0800e354        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
                                   0x8 (size before relaxing)
-                0x0800e300                        __exidx_end = .
-                0x0800e300                        . = ALIGN (0x4)
+                0x0800e354                        __exidx_end = .
+                0x0800e354                        . = ALIGN (0x4)
 
-.rel.dyn        0x0800e300        0x0
- .rel.iplt      0x0800e300        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+.rel.dyn        0x0800e354        0x0
+ .rel.iplt      0x0800e354        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.preinit_array  0x0800e300        0x0
-                0x0800e300                        . = ALIGN (0x4)
-                0x0800e300                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0800e354        0x0
+                0x0800e354                        . = ALIGN (0x4)
+                0x0800e354                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0800e300                        PROVIDE (__preinit_array_end = .)
-                0x0800e300                        . = ALIGN (0x4)
+                0x0800e354                        PROVIDE (__preinit_array_end = .)
+                0x0800e354                        . = ALIGN (0x4)
 
-.init_array     0x0800e300        0x4
-                0x0800e300                        . = ALIGN (0x4)
-                0x0800e300                        PROVIDE (__init_array_start = .)
+.init_array     0x0800e354        0x4
+                0x0800e354                        . = ALIGN (0x4)
+                0x0800e354                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0800e300        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
-                0x0800e304                        PROVIDE (__init_array_end = .)
-                0x0800e304                        . = ALIGN (0x4)
+ .init_array    0x0800e354        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+                0x0800e358                        PROVIDE (__init_array_end = .)
+                0x0800e358                        . = ALIGN (0x4)
 
-.fini_array     0x0800e304        0x4
-                0x0800e304                        . = ALIGN (0x4)
+.fini_array     0x0800e358        0x4
+                0x0800e358                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800e304        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .fini_array    0x0800e358        0x4 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x0800e308                        . = ALIGN (0x4)
-                0x0800e308                        _sidata = LOADADDR (.data)
+                0x0800e35c                        . = ALIGN (0x4)
+                0x0800e35c                        _sidata = LOADADDR (.data)
 
-.data           0x20000000       0xa4 load address 0x0800e308
+.data           0x20000000       0xa4 load address 0x0800e35c
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -6252,17 +6252,17 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
                 0x200000a4                        _edata = .
 
 .tm_clone_table
-                0x200000a4        0x0 load address 0x0800e3ac
+                0x200000a4        0x0 load address 0x0800e400
  .tm_clone_table
                 0x200000a4        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  .tm_clone_table
                 0x200000a4        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtend.o
 
-.igot.plt       0x200000a4        0x0 load address 0x0800e3ac
+.igot.plt       0x200000a4        0x0 load address 0x0800e400
  .igot.plt      0x200000a4        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
                 0x200000a4                        . = ALIGN (0x4)
 
-.bss            0x200000a4      0x860 load address 0x0800e3ac
+.bss            0x200000a4      0x860 load address 0x0800e400
                 0x200000a4                        _sbss = .
                 0x200000a4                        __bss_start__ = _sbss
  *(.bss)
@@ -6501,7 +6501,7 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
                 0x20000904                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x20000904      0x604 load address 0x0800e3ac
+                0x20000904      0x604 load address 0x0800e400
                 0x20000908                        . = ALIGN (0x8)
  *fill*         0x20000904        0x4 
                 [!provide]                        PROVIDE (end = .)
@@ -6680,36 +6680,36 @@ LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib
 LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libm.a
 LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a
 
-.debug_line     0x00000000    0x1ab69
+.debug_line     0x00000000    0x1ab85
  .debug_line    0x00000000       0x7a C:\Work\tren_stm\Debug\Core\Startup\startup_stm32f401ccux.o
  .debug_line    0x0000007a      0xa3e C:\Work\tren_stm\Debug\Core\Src\beg.o
  .debug_line    0x00000ab8      0xbc1 C:\Work\tren_stm\Debug\Core\Src\doubleGame.o
- .debug_line    0x00001679     0x12d0 C:\Work\tren_stm\Debug\Core\Src\i2c.o
- .debug_line    0x00002949      0x94a C:\Work\tren_stm\Debug\Core\Src\inverse.o
- .debug_line    0x00003293     0x1350 C:\Work\tren_stm\Debug\Core\Src\main.o
- .debug_line    0x000045e3      0xb9d C:\Work\tren_stm\Debug\Core\Src\memory.o
- .debug_line    0x00005180      0x7ab C:\Work\tren_stm\Debug\Core\Src\memory_.o
- .debug_line    0x0000592b     0x27ad C:\Work\tren_stm\Debug\Core\Src\new_modes.o
- .debug_line    0x000080d8      0x9b5 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
- .debug_line    0x00008a8d      0xfa1 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
- .debug_line    0x00009a2e      0x87a C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
- .debug_line    0x0000a2a8      0xa8c C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
- .debug_line    0x0000ad34      0x682 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
- .debug_line    0x0000b3b6      0x35e C:\Work\tren_stm\Debug\Core\Src\sysmem.o
- .debug_line    0x0000b714      0x821 C:\Work\tren_stm\Debug\Core\Src\system.o
- .debug_line    0x0000bf35      0x6a0 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
- .debug_line    0x0000c5d5      0x7fa C:\Work\tren_stm\Debug\Core\Src\test.o
- .debug_line    0x0000cdcf      0x90d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
- .debug_line    0x0000d6dc     0x103f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
- .debug_line    0x0000e71b      0xb98 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
- .debug_line    0x0000f2b3      0x9c6 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
- .debug_line    0x0000fc79      0xada C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
- .debug_line    0x00010753      0xa29 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
- .debug_line    0x0001117c     0x391f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
- .debug_line    0x00014a9b      0x80f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
- .debug_line    0x000152aa      0xd02 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
- .debug_line    0x00015fac     0x33b4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
- .debug_line    0x00019360     0x1809 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
+ .debug_line    0x00001679     0x12de C:\Work\tren_stm\Debug\Core\Src\i2c.o
+ .debug_line    0x00002957      0x94a C:\Work\tren_stm\Debug\Core\Src\inverse.o
+ .debug_line    0x000032a1     0x135e C:\Work\tren_stm\Debug\Core\Src\main.o
+ .debug_line    0x000045ff      0xb9d C:\Work\tren_stm\Debug\Core\Src\memory.o
+ .debug_line    0x0000519c      0x7ab C:\Work\tren_stm\Debug\Core\Src\memory_.o
+ .debug_line    0x00005947     0x27ad C:\Work\tren_stm\Debug\Core\Src\new_modes.o
+ .debug_line    0x000080f4      0x9b5 C:\Work\tren_stm\Debug\Core\Src\SetAdcBotton.o
+ .debug_line    0x00008aa9      0xfa1 C:\Work\tren_stm\Debug\Core\Src\SetParametr.o
+ .debug_line    0x00009a4a      0x87a C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_hal_msp.o
+ .debug_line    0x0000a2c4      0xa8c C:\Work\tren_stm\Debug\Core\Src\stm32f4xx_it.o
+ .debug_line    0x0000ad50      0x682 C:\Work\tren_stm\Debug\Core\Src\syscalls.o
+ .debug_line    0x0000b3d2      0x35e C:\Work\tren_stm\Debug\Core\Src\sysmem.o
+ .debug_line    0x0000b730      0x821 C:\Work\tren_stm\Debug\Core\Src\system.o
+ .debug_line    0x0000bf51      0x6a0 C:\Work\tren_stm\Debug\Core\Src\system_stm32f4xx.o
+ .debug_line    0x0000c5f1      0x7fa C:\Work\tren_stm\Debug\Core\Src\test.o
+ .debug_line    0x0000cdeb      0x90d C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.o
+ .debug_line    0x0000d6f8     0x103f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.o
+ .debug_line    0x0000e737      0xb98 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.o
+ .debug_line    0x0000f2cf      0x9c6 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.o
+ .debug_line    0x0000fc95      0xada C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.o
+ .debug_line    0x0001076f      0xa29 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.o
+ .debug_line    0x00011198     0x391f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.o
+ .debug_line    0x00014ab7      0x80f C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.o
+ .debug_line    0x000152c6      0xd02 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.o
+ .debug_line    0x00015fc8     0x33b4 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.o
+ .debug_line    0x0001937c     0x1809 C:\Work\tren_stm\Debug\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.o
 
 .debug_line_str
                 0x00000000      0x1f4
